@@ -1317,16 +1317,23 @@ body.curtain-locked {
   color: var(--ivory-muted);
 }
 
-.photos-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 340px));
+.photos-grid {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-@media (max-width: 640px) {
-  .photos-pair {
-    grid-template-columns: minmax(0, 340px);
+.photos-grid .photo-card {
+  flex: 0 1 200px;
+  width: 100%;
+  max-width: 240px;
+}
+
+@media (max-width: 520px) {
+  .photos-grid .photo-card {
+    flex: 0 1 100%;
+    max-width: 320px;
   }
 }
 
