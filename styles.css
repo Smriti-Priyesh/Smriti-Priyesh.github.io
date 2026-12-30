@@ -4,30 +4,30 @@
    ========================================================= */
 :root {
   color-scheme: light only;
-  --maroon-deep: #f6f3fc;
-  --maroon-royal: #ece6f8;
-  --maroon-rich: #dfd6f2;
-  --maroon-card: rgba(255, 253, 255, 0.92);
-  --surface-panel: rgba(246, 243, 252, 0.94);
+  --maroon-deep: #faf6ee;
+  --maroon-royal: #f2ece0;
+  --maroon-rich: #e6decb;
+  --maroon-card: rgba(255, 253, 249, 0.92);
+  --surface-panel: rgba(250, 246, 238, 0.94);
   --surface-input: #ffffff;
-  --surface-pill: rgba(235, 229, 248, 0.88);
-  --curtain-a: #e7dff6;
-  --curtain-b: #f4f0fc;
-  --curtain-c: #d9cef0;
-  --glow-a: rgba(155, 133, 196, 0.18);
-  --glow-b: rgba(196, 194, 218, 0.25);
-  --gold-primary: #8b74bd;
-  --gold-bright: #6f58a3;
-  --gold-soft: rgba(139, 116, 189, 0.3);
-  --ivory: #241f33;
-  --ivory-muted: #544b6e;
-  --btn-text: #ffffff;
+  --surface-pill: rgba(235, 240, 234, 0.88);
+  --curtain-a: #e5ece4;
+  --curtain-b: #f4f7f2;
+  --curtain-c: #d6e0d5;
+  --glow-a: rgba(61, 90, 69, 0.12);
+  --glow-b: rgba(122, 154, 128, 0.16);
+  --gold-primary: #3d5a45;
+  --gold-bright: #2c4433;
+  --gold-soft: rgba(61, 90, 69, 0.25);
+  --ivory: #1e2b22;
+  --ivory-muted: #4f6154;
+  --btn-text: #faf6ee;
   --font-display: "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-lg: 20px;
   --radius-md: 12px;
-  --shadow-royal: 0 18px 42px rgba(111, 88, 163, 0.12);
+  --shadow-royal: 0 18px 42px rgba(44, 68, 51, 0.1);
 }
 
 /* Theme 2: Spring Blossom */
@@ -129,7 +129,7 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(160deg, rgba(245, 242, 250, 0.72) 0%, rgba(234, 227, 245, 0.65) 55%, rgba(245, 242, 250, 0.76) 100%),
+    linear-gradient(160deg, rgba(250, 246, 238, 0.76) 0%, rgba(242, 236, 224, 0.68) 55%, rgba(250, 246, 238, 0.8) 100%),
     url("Photos/invite-bg.jpeg") center bottom / cover no-repeat;
   transform: translateZ(0);
 }
@@ -414,7 +414,7 @@ body.curtain-locked {
   max-width: 780px;
   padding: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 3rem);
   text-align: center;
-  background: rgba(255, 253, 255, 0.92);
+  background: rgba(255, 253, 249, 0.92);
   border: 1px solid var(--gold-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-royal);
@@ -443,8 +443,8 @@ body.curtain-locked {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(165, 162, 194, 0.7) 45%,
-    rgba(109, 84, 148, 0.32) 75%,
+    rgba(61, 130, 128, 0.55) 45%,
+    rgba(61, 90, 69, 0.25) 75%,
     transparent 100%
   );
   background-size: 100% 200%;
@@ -479,16 +479,16 @@ body.curtain-locked {
 
 .shimmer-text {
   color: var(--ivory);
-  text-shadow: 0 2px 18px rgba(139, 116, 189, 0.25);
-  animation: lavenderGlow 4.5s ease-in-out infinite;
+  text-shadow: 0 2px 18px rgba(61, 90, 69, 0.2);
+  animation: sageGlow 4.5s ease-in-out infinite;
 }
 
-@keyframes lavenderGlow {
+@keyframes sageGlow {
   0%, 100% {
-    text-shadow: 0 2px 16px rgba(139, 116, 189, 0.2);
+    text-shadow: 0 2px 14px rgba(61, 90, 69, 0.16);
   }
   50% {
-    text-shadow: 0 2px 26px rgba(139, 116, 189, 0.5);
+    text-shadow: 0 2px 24px rgba(61, 90, 69, 0.38);
   }
 }
 

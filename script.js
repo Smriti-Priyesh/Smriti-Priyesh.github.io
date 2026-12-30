@@ -328,7 +328,7 @@ function initBlessingCounter() {
           x: (rect.left + rect.width / 2) / window.innerWidth,
           y: (rect.top + rect.height / 2) / window.innerHeight
         },
-        colors: ["#6D5494", "#9E89C2", "#C7C3D8", "#F5F2FA"]
+        colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
       });
     }
   });
@@ -393,7 +393,7 @@ function initAmbientParticles() {
         s.y = -s.len;
         s.x = Math.random() * canvas.width;
       }
-      ctx.strokeStyle = `rgba(124, 96, 168, ${s.alpha})`;
+      ctx.strokeStyle = `rgba(61, 130, 128, ${s.alpha})`;
       ctx.lineWidth = s.width;
       ctx.beginPath();
       ctx.moveTo(s.x, s.y - s.len);
@@ -414,7 +414,7 @@ function initAmbientParticles() {
       ctx.rotate(p.rot);
       ctx.beginPath();
       ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(158, 137, 194, ${p.alpha})`;
+      ctx.fillStyle = `rgba(90, 125, 99, ${p.alpha})`;
       ctx.fill();
       ctx.restore();
     }
@@ -760,7 +760,7 @@ function initRSVPForm() {
           particleCount: 85,
           spread: 70,
           origin: { y: 0.65 },
-          colors: ["#6D5494", "#9E89C2", "#C7C3D8", "#F5F2FA"]
+          colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
         });
       }
     } catch (err) {
