@@ -265,7 +265,7 @@ function initBlessingCounter() {
           x: (rect.left + rect.width / 2) / window.innerWidth,
           y: (rect.top + rect.height / 2) / window.innerHeight
         },
-        colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
+        colors: ["#6D5494", "#9E89C2", "#C7C3D8", "#F5F2FA"]
       });
     }
   });
@@ -310,8 +310,8 @@ function initAmbientParticles() {
         s.x = Math.random() * canvas.width;
       }
       const grad = ctx.createLinearGradient(s.x, s.y - s.len, s.x, s.y);
-      grad.addColorStop(0, "rgba(61, 130, 128, 0)");
-      grad.addColorStop(1, `rgba(61, 130, 128, ${s.alpha})`);
+      grad.addColorStop(0, "rgba(124, 96, 168, 0)");
+      grad.addColorStop(1, `rgba(124, 96, 168, ${s.alpha})`);
       ctx.strokeStyle = grad;
       ctx.lineWidth = s.width;
       ctx.lineCap = "round";
@@ -616,7 +616,7 @@ function initRSVPForm() {
           particleCount: 85,
           spread: 70,
           origin: { y: 0.65 },
-          colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
+          colors: ["#6D5494", "#9E89C2", "#C7C3D8", "#F5F2FA"]
         });
       }
     } catch (err) {

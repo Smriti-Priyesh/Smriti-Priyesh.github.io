@@ -3,30 +3,30 @@
    Responsive across Mobile (360px+) and Laptop/Desktop
    ========================================================= */
 :root {
-  --maroon-deep: #faf4ea;
-  --maroon-royal: #f3e8d6;
-  --maroon-rich: #e9d8be;
-  --maroon-card: rgba(255, 251, 244, 0.88);
-  --surface-panel: rgba(255, 250, 242, 0.88);
+  --maroon-deep: #f5f2fa;
+  --maroon-royal: #eae3f5;
+  --maroon-rich: #dcd2ee;
+  --maroon-card: rgba(255, 253, 255, 0.9);
+  --surface-panel: rgba(245, 242, 250, 0.92);
   --surface-input: #ffffff;
-  --surface-pill: rgba(243, 232, 214, 0.75);
-  --curtain-a: #e8d7bd;
-  --curtain-b: #f5ecdc;
-  --curtain-c: #dcc6a4;
-  --glow-a: rgba(217, 130, 43, 0.14);
-  --glow-b: rgba(72, 107, 83, 0.14);
-  --gold-primary: #b86b24;
-  --gold-bright: #8c4814;
-  --gold-soft: rgba(184, 107, 36, 0.3);
-  --ivory: #2b211b;
-  --ivory-muted: #5a483c;
-  --btn-text: #fffaf2;
+  --surface-pill: rgba(232, 225, 245, 0.85);
+  --curtain-a: #e2daf0;
+  --curtain-b: #f3effa;
+  --curtain-c: #d3c7e8;
+  --glow-a: rgba(124, 96, 168, 0.16);
+  --glow-b: rgba(182, 184, 206, 0.24);
+  --gold-primary: #6d5494;
+  --gold-bright: #4e3873;
+  --gold-soft: rgba(109, 84, 148, 0.26);
+  --ivory: #231d30;
+  --ivory-muted: #594f6b;
+  --btn-text: #faf8ff;
   --font-display: "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-lg: 20px;
   --radius-md: 12px;
-  --shadow-royal: 0 18px 42px rgba(74, 52, 32, 0.12);
+  --shadow-royal: 0 18px 42px rgba(78, 56, 115, 0.12);
 }
 
 /* Theme 2: Spring Blossom */
@@ -435,8 +435,8 @@ body.curtain-locked {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(61, 130, 128, 0.55) 45%,
-    rgba(61, 90, 69, 0.25) 75%,
+    rgba(165, 162, 194, 0.7) 45%,
+    rgba(109, 84, 148, 0.32) 75%,
     transparent 100%
   );
   background-size: 100% 200%;
