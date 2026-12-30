@@ -221,8 +221,8 @@ body.curtain-locked {
 
 .monogram-seal-btn {
   position: relative;
-  width: 146px;
-  height: 146px;
+  width: 204px;
+  height: 204px;
   border: none;
   background: none;
   cursor: pointer;
@@ -247,13 +247,13 @@ body.curtain-locked {
 }
 
 .monogram-wax {
-  width: 112px;
-  height: 112px;
+  width: 158px;
+  height: 158px;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #6c8e74 0%, #3d5a45 55%, #233729 100%);
   border: 2px solid rgba(250, 246, 238, 0.55);
   box-shadow:
-    0 14px 32px rgba(30, 43, 34, 0.32),
+    0 16px 38px rgba(30, 43, 34, 0.34),
     inset 0 2px 6px rgba(255, 255, 255, 0.35),
     inset 0 -5px 12px rgba(18, 30, 21, 0.45);
   display: grid;
@@ -262,7 +262,7 @@ body.curtain-locked {
 
 .monogram-letters {
   font-family: var(--font-display);
-  font-size: 1.85rem;
+  font-size: 2.6rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #faf6ee;
@@ -272,8 +272,8 @@ body.curtain-locked {
 .monogram-amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.45rem;
-  margin: 0 2px;
+  font-size: 2rem;
+  margin: 0 3px;
   opacity: 0.9;
 }
 
