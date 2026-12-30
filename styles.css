@@ -1126,17 +1126,13 @@ body.curtain-locked {
   color: var(--ivory-muted);
 }
 
-.photos-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 340px));
+.photos-single {
+  display: flex;
   justify-content: center;
-  gap: 1.5rem;
 }
 
-@media (max-width: 640px) {
-  .photos-pair {
-    grid-template-columns: minmax(0, 340px);
-  }
+.photos-single .photo-card {
+  width: min(100%, 360px);
 }
 
 .photo-card {
