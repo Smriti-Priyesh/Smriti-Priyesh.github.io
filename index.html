@@ -163,16 +163,6 @@
             <div class="event-meta-row">
               <span class="attire-tag">Attire: Yellow</span>
             </div>
-            <button
-              class="btn-calendar"
-              type="button"
-              data-title="Smriti & Priyesh - Haldi Ceremony"
-              data-start="20270416T110000"
-              data-end="20270416T140000"
-              data-desc="Haldi Ceremony for Smriti & Priyesh at The Westin Dallas Stonebriar."
-            >
-              + Add to Calendar
-            </button>
           </article>
 
           <!-- Event 2: Sangeet -->
@@ -185,16 +175,6 @@
             <p class="event-desc">
               An evening of family dances, live music, cocktails, and celebration under the lights.
             </p>
-            <button
-              class="btn-calendar"
-              type="button"
-              data-title="Smriti & Priyesh - Sangeet Night"
-              data-start="20270416T170000"
-              data-end="20270416T223000"
-              data-desc="Sangeet Night for Smriti & Priyesh at The Westin Dallas Stonebriar."
-            >
-              + Add to Calendar
-            </button>
           </article>
 
           <!-- Event 3: Wedding -->
@@ -207,16 +187,6 @@
             <p class="event-desc">
               Festive Baraat procession followed by the sacred Varmala, Pheras, and blessings.
             </p>
-            <button
-              class="btn-calendar"
-              type="button"
-              data-title="Smriti & Priyesh - Wedding Ceremony"
-              data-start="20270417T110000"
-              data-end="20270417T150000"
-              data-desc="Wedding & Baraat for Smriti & Priyesh at The Westin Dallas Stonebriar."
-            >
-              + Add to Calendar
-            </button>
           </article>
 
           <!-- Event 4: Reception -->
@@ -232,16 +202,6 @@
             <div class="event-meta-row">
               <span class="attire-tag">Attire: Formals</span>
             </div>
-            <button
-              class="btn-calendar"
-              type="button"
-              data-title="Smriti & Priyesh - Grand Reception"
-              data-start="20270417T170000"
-              data-end="20270417T233000"
-              data-desc="Grand Reception for Smriti & Priyesh at The Westin Dallas Stonebriar."
-            >
-              + Add to Calendar
-            </button>
           </article>
         </div>
       </div>
@@ -317,16 +277,16 @@
       </div>
     </div>
 
-    <!-- Add to Calendar Modal (iPhone, Google, Outlook) -->
-    <div id="calendar-modal" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Add to Calendar">
+    <!-- Add All Events to Calendar Modal (iPhone, Outlook, Google) -->
+    <div id="calendar-modal" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Add All Events to Calendar">
       <div class="calendar-modal-card">
         <button type="button" id="calendar-modal-close" class="calendar-modal-close" aria-label="Close calendar options">&times;</button>
-        <p class="section-kicker">Save the Date</p>
-        <h3 id="calendar-modal-title" class="calendar-modal-title">Add to Calendar</h3>
+        <p class="section-kicker">Save the Dates</p>
+        <h3 class="calendar-modal-title">Add All 4 Events</h3>
         <div class="calendar-modal-actions">
-          <a id="cal-google-link" class="btn btn-gold btn-full" target="_blank" rel="noopener noreferrer">Google Calendar</a>
-          <button id="cal-ics-btn" type="button" class="btn btn-outline btn-full">Apple Calendar / iPhone (.ics)</button>
-          <a id="cal-outlook-link" class="btn btn-outline btn-full" target="_blank" rel="noopener noreferrer">Outlook Calendar</a>
+          <button id="cal-all-ics-btn" type="button" class="btn btn-gold btn-full">iPhone / Outlook / Calendar (.ics)</button>
+          <p class="cal-google-label">Or add individually to Google Calendar:</p>
+          <div id="cal-google-links" class="cal-google-links"></div>
         </div>
       </div>
     </div>
@@ -518,7 +478,10 @@
             <p class="preview-note" id="preview-mode-note" hidden>
               Local preview mode: connect your Google Apps Script URL in <code>script.js</code> to save responses directly to Google Sheets.
             </p>
-            <button type="button" id="rsvp-reset-btn" class="btn btn-outline">Submit Another RSVP</button>
+            <div class="rsvp-success-actions">
+              <button type="button" id="rsvp-calendar-btn" class="btn btn-gold">Add All Events to Calendar</button>
+              <button type="button" id="rsvp-reset-btn" class="btn btn-outline">Submit Another RSVP</button>
+            </div>
           </div>
         </div>
       </div>

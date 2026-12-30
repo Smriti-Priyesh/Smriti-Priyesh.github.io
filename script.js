@@ -261,72 +261,96 @@ function initDayFilter() {
 }
 
 /* ---------------------------------------------------------
-   7. Add to Calendar (Google, Apple/iPhone .ics, Outlook)
+   7. Post-RSVP Add All Events to Calendar (iPhone, Outlook, Google)
    --------------------------------------------------------- */
+const WEDDING_EVENTS = [
+  {
+    label: "Haldi (Apr 16)",
+    title: "Smriti & Priyesh - Haldi Ceremony",
+    start: "20270416T110000",
+    end: "20270416T140000",
+    desc: "Haldi Ceremony for Smriti & Priyesh at The Westin Dallas Stonebriar."
+  },
+  {
+    label: "Sangeet (Apr 16)",
+    title: "Smriti & Priyesh - Sangeet Night",
+    start: "20270416T170000",
+    end: "20270416T223000",
+    desc: "Sangeet Night for Smriti & Priyesh at The Westin Dallas Stonebriar."
+  },
+  {
+    label: "Wedding (Apr 17)",
+    title: "Smriti & Priyesh - Wedding Ceremony",
+    start: "20270417T110000",
+    end: "20270417T150000",
+    desc: "Wedding & Baraat for Smriti & Priyesh at The Westin Dallas Stonebriar."
+  },
+  {
+    label: "Reception (Apr 17)",
+    title: "Smriti & Priyesh - Grand Reception",
+    start: "20270417T170000",
+    end: "20270417T233000",
+    desc: "Grand Reception for Smriti & Priyesh at The Westin Dallas Stonebriar."
+  }
+];
+
 function toUtcIcsString(localIso) {
   // Dallas in April is CDT (UTC-5)
   const dt = new Date(`${localIso.slice(0, 4)}-${localIso.slice(4, 6)}-${localIso.slice(6, 8)}T${localIso.slice(9, 11)}:${localIso.slice(11, 13)}:00-05:00`);
   return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
 
-function toIsoWithOffset(localIso) {
-  return `${localIso.slice(0, 4)}-${localIso.slice(4, 6)}-${localIso.slice(6, 8)}T${localIso.slice(9, 11)}:${localIso.slice(11, 13)}:00-05:00`;
-}
-
 function initCalendarButtons() {
   const modal = document.getElementById("calendar-modal");
-  const titleEl = document.getElementById("calendar-modal-title");
-  const googleLink = document.getElementById("cal-google-link");
-  const outlookLink = document.getElementById("cal-outlook-link");
-  const icsBtn = document.getElementById("cal-ics-btn");
+  const openBtn = document.getElementById("rsvp-calendar-btn");
+  const allIcsBtn = document.getElementById("cal-all-ics-btn");
+  const googleLinksWrap = document.getElementById("cal-google-links");
   const closeBtn = document.getElementById("calendar-modal-close");
   if (!modal) return;
 
   const location = "The Westin Dallas Stonebriar Golf Resort & Spa, 1549 Legacy Dr, Frisco, TX 75034";
-  let activeEvent = null;
 
-  document.querySelectorAll(".btn-calendar").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const { title, start, end, desc } = btn.dataset;
-      const startUtc = toUtcIcsString(start);
-      const endUtc = toUtcIcsString(end);
-      activeEvent = { title, startUtc, endUtc, desc };
-
-      titleEl.textContent = title;
-      googleLink.href =
+  if (googleLinksWrap) {
+    googleLinksWrap.innerHTML = "";
+    WEDDING_EVENTS.forEach((ev) => {
+      const a = document.createElement("a");
+      a.className = "btn btn-outline";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = ev.label;
+      a.href =
         `https://calendar.google.com/calendar/render?action=TEMPLATE` +
-        `&text=${encodeURIComponent(title)}` +
-        `&dates=${startUtc}/${endUtc}` +
-        `&details=${encodeURIComponent(desc)}` +
+        `&text=${encodeURIComponent(ev.title)}` +
+        `&dates=${toUtcIcsString(ev.start)}/${toUtcIcsString(ev.end)}` +
+        `&details=${encodeURIComponent(ev.desc)}` +
         `&location=${encodeURIComponent(location)}`;
-
-      outlookLink.href =
-        `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent` +
-        `&subject=${encodeURIComponent(title)}` +
-        `&startdt=${encodeURIComponent(toIsoWithOffset(start))}` +
-        `&enddt=${encodeURIComponent(toIsoWithOffset(end))}` +
-        `&body=${encodeURIComponent(desc)}` +
-        `&location=${encodeURIComponent(location)}`;
-
-      modal.hidden = false;
+      googleLinksWrap.appendChild(a);
     });
+  }
+
+  openBtn?.addEventListener("click", () => {
+    modal.hidden = false;
   });
 
-  icsBtn?.addEventListener("click", () => {
-    if (!activeEvent) return;
+  allIcsBtn?.addEventListener("click", () => {
+    const dtstamp = toUtcIcsString("20270416T110000");
+    const vevents = WEDDING_EVENTS.map((ev, idx) => [
+      "BEGIN:VEVENT",
+      `UID:${Date.now()}-${idx}@smritiandpriyesh`,
+      `DTSTAMP:${dtstamp}`,
+      `DTSTART:${toUtcIcsString(ev.start)}`,
+      `DTEND:${toUtcIcsString(ev.end)}`,
+      `SUMMARY:${ev.title}`,
+      `DESCRIPTION:${ev.desc}`,
+      `LOCATION:${location}`,
+      "END:VEVENT"
+    ].join("\r\n")).join("\r\n");
+
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//Smriti and Priyesh Wedding//EN",
-      "BEGIN:VEVENT",
-      `UID:${Date.now()}@smritiandpriyesh`,
-      `DTSTAMP:${toUtcIcsString("20270416T110000")}`,
-      `DTSTART:${activeEvent.startUtc}`,
-      `DTEND:${activeEvent.endUtc}`,
-      `SUMMARY:${activeEvent.title}`,
-      `DESCRIPTION:${activeEvent.desc}`,
-      `LOCATION:${location}`,
-      "END:VEVENT",
+      vevents,
       "END:VCALENDAR"
     ].join("\r\n");
 
@@ -334,7 +358,7 @@ function initCalendarButtons() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${activeEvent.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
+    a.download = "smriti-and-priyesh-wedding-events.ics";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -467,6 +491,10 @@ function initRSVPForm() {
           : "We will miss you in Dallas, and thank you for sending your love and wishes!";
 
       document.getElementById("preview-mode-note").hidden = Boolean(GOOGLE_SCRIPT_URL);
+      const rsvpCalBtn = document.getElementById("rsvp-calendar-btn");
+      if (rsvpCalBtn) {
+        rsvpCalBtn.hidden = attendance !== "Joyfully Accepts";
+      }
       form.hidden = true;
       successBox.hidden = false;
 
