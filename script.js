@@ -238,11 +238,16 @@ function initScrollAnimations() {
 function initScrollProgress() {
   const bar = document.getElementById("scroll-progress");
   if (!bar) return;
+  let ticking = false;
   window.addEventListener("scroll", () => {
-    const doc = document.documentElement;
-    const scrolled = doc.scrollTop;
-    const max = doc.scrollHeight - doc.clientHeight;
-    bar.style.width = max > 0 ? `${(scrolled / max) * 100}%` : "0%";
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      bar.style.width = max > 0 ? `${(doc.scrollTop / max) * 100}%` : "0%";
+      ticking = false;
+    });
   }, { passive: true });
 }
 
@@ -265,7 +270,7 @@ function initSparkleTrail() {
   let lastTime = 0;
   document.addEventListener("mousemove", (e) => {
     const now = performance.now();
-    if (now - lastTime < 45) return;
+    if (now - lastTime < 85) return;
     lastTime = now;
 
     const dot = document.createElement("span");
@@ -340,8 +345,8 @@ function initAmbientParticles() {
   const ctx = canvas.getContext("2d");
   const streams = [];
   const petals = [];
-  const count = window.innerWidth < 768 ? 32 : 65;
-  const petalCount = window.innerWidth < 768 ? 8 : 16;
+  const count = window.innerWidth < 768 ? 22 : 38;
+  const petalCount = window.innerWidth < 768 ? 6 : 11;
 
   const resize = () => {
     canvas.width = window.innerWidth;
@@ -354,10 +359,10 @@ function initAmbientParticles() {
     streams.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      len: Math.random() * 28 + 14,
-      width: Math.random() * 1.4 + 0.6,
-      vy: Math.random() * 2.4 + 1.6,
-      alpha: Math.random() * 0.22 + 0.08
+      len: Math.random() * 24 + 12,
+      width: Math.random() * 1.2 + 0.6,
+      vy: Math.random() * 2.2 + 1.5,
+      alpha: Math.random() * 0.18 + 0.08
     });
   }
 
@@ -372,7 +377,7 @@ function initAmbientParticles() {
       rot: Math.random() * Math.PI * 2,
       vRot: (Math.random() - 0.5) * 0.025,
       swayOffset: Math.random() * Math.PI * 2,
-      alpha: Math.random() * 0.35 + 0.22
+      alpha: Math.random() * 0.32 + 0.2
     });
   }
 
@@ -381,18 +386,15 @@ function initAmbientParticles() {
     frame += 0.02;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    ctx.lineCap = "round";
     for (const s of streams) {
       s.y += s.vy;
       if (s.y - s.len > canvas.height) {
         s.y = -s.len;
         s.x = Math.random() * canvas.width;
       }
-      const grad = ctx.createLinearGradient(s.x, s.y - s.len, s.x, s.y);
-      grad.addColorStop(0, "rgba(124, 96, 168, 0)");
-      grad.addColorStop(1, `rgba(124, 96, 168, ${s.alpha})`);
-      ctx.strokeStyle = grad;
+      ctx.strokeStyle = `rgba(124, 96, 168, ${s.alpha})`;
       ctx.lineWidth = s.width;
-      ctx.lineCap = "round";
       ctx.beginPath();
       ctx.moveTo(s.x, s.y - s.len);
       ctx.lineTo(s.x, s.y);
