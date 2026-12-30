@@ -33,81 +33,7 @@
       <p class="flight-kicker">Two Journeys, One Destination</p>
       <h2 class="flight-title">Mumbai &amp; Bihar → Dallas, USA</h2>
 
-      <svg id="flight-map" class="flight-map-svg flight-globe-svg" viewBox="0 0 440 440" aria-hidden="true">
-        <defs>
-          <radialGradient id="ocean-grad" cx="38%" cy="32%" r="70%">
-            <stop offset="0%" stop-color="#f5fbf9" />
-            <stop offset="65%" stop-color="#dcece7" />
-            <stop offset="100%" stop-color="#c3dcd5" />
-          </radialGradient>
-          <clipPath id="earth-clip">
-            <circle cx="220" cy="220" r="196" />
-          </clipPath>
-        </defs>
-
-        <!-- Circular Earth Ocean -->
-        <circle cx="220" cy="220" r="196" fill="url(#ocean-grad)" stroke="rgba(61, 90, 69, 0.45)" stroke-width="2" />
-
-        <g clip-path="url(#earth-clip)">
-          <!-- Subtle Globe Latitude / Longitude Lines -->
-          <g fill="none" stroke="rgba(61, 90, 69, 0.14)" stroke-width="1">
-            <ellipse cx="220" cy="220" rx="196" ry="68" />
-            <ellipse cx="220" cy="220" rx="196" ry="135" />
-            <ellipse cx="220" cy="220" rx="85" ry="196" />
-            <line x1="220" y1="24" x2="220" y2="416" />
-            <line x1="24" y1="220" x2="416" y2="220" />
-          </g>
-
-          <!-- Accurate USA Silhouette (Left) -->
-          <path
-            d="M44 152 L72 146 L112 148 L142 152 L162 145 L178 152 L182 162 L172 174 L162 188 L155 204 L160 222 L152 226 L146 210 L132 208 L118 214 L112 228 L104 226 L98 214 L82 208 L64 202 L50 188 L42 170 Z"
-            fill="rgba(61, 90, 69, 0.24)"
-            stroke="rgba(61, 90, 69, 0.65)"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          />
-          <text x="108" y="176" class="country-label">USA</text>
-
-          <!-- Accurate India Silhouette (Right) -->
-          <path
-            d="M286 146 L300 138 L314 148 L312 162 L326 172 L344 176 L356 170 L368 178 L362 192 L348 192 L340 202 L332 218 L316 238 L302 268 L294 282 L286 266 L276 236 L274 214 L262 204 L254 192 L268 184 L274 172 L280 158 Z"
-            fill="rgba(61, 90, 69, 0.24)"
-            stroke="rgba(61, 90, 69, 0.65)"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          />
-          <text x="302" y="218" class="country-label">INDIA</text>
-        </g>
-
-        <!-- Curved Flight Arcs -->
-        <path id="arc-priyesh" class="flight-arc" d="M275 224 Q 192 86, 114 204" fill="none" stroke="#2c4433" stroke-width="2.2" stroke-dasharray="5 5" />
-        <path id="arc-smriti" class="flight-arc" d="M326 184 Q 218 52, 114 204" fill="none" stroke="#5a7d63" stroke-width="2.2" stroke-dasharray="5 5" />
-
-        <!-- City Pins -->
-        <g class="city-pin" transform="translate(275, 224)">
-          <circle r="4.5" fill="#2c4433" />
-          <text x="-8" y="16" text-anchor="end">Mumbai (Priyesh)</text>
-        </g>
-        <g class="city-pin" transform="translate(326, 184)">
-          <circle r="4.5" fill="#5a7d63" />
-          <text x="10" y="-6" text-anchor="start">Bihar (Smriti)</text>
-        </g>
-        <g class="city-pin dallas-pin" transform="translate(114, 204)">
-          <circle id="dallas-pulse" r="12" fill="rgba(61, 90, 69, 0.22)" />
-          <circle r="5.5" fill="#2c4433" />
-          <text x="0" y="20" text-anchor="middle">Dallas ♥</text>
-        </g>
-
-        <!-- Realistic Airplane Icons (rotated dynamically along path) -->
-        <g id="plane-priyesh" class="cartoon-plane" transform="translate(275, 224)">
-          <path d="M12 0 L3 -2.2 L-4 -11 L-7 -11 L-3 -2 L-10 -1.5 L-13 -5 L-15 -5 L-13 0 L-15 5 L-13 5 L-10 1.5 L-3 2 L-7 11 L-4 11 L3 2.2 Z" fill="#2c4433" />
-          <text x="0" y="-15" text-anchor="middle">Priyesh</text>
-        </g>
-        <g id="plane-smriti" class="cartoon-plane" transform="translate(326, 184)">
-          <path d="M12 0 L3 -2.2 L-4 -11 L-7 -11 L-3 -2 L-10 -1.5 L-13 -5 L-15 -5 L-13 0 L-15 5 L-13 5 L-10 1.5 L-3 2 L-7 11 L-4 11 L3 2.2 Z" fill="#4f7559" />
-          <text x="0" y="-15" text-anchor="middle">Smriti</text>
-        </g>
-      </svg>
+      <svg id="flight-map" class="flight-map-svg" viewBox="0 0 420 420" aria-hidden="true"></svg>
 
       <p id="flight-status" class="flight-status">Taking off for Dallas...</p>
       <button id="skip-flight-btn" class="skip-intro-btn" type="button">Skip Intro</button>
@@ -737,7 +663,9 @@
     <p class="footer-meta">April 16–17, 2027 • The Westin Stonebriar • Dallas, Texas</p>
   </footer>
 
-  <!-- GSAP & Canvas Confetti CDNs -->
+  <!-- D3, TopoJSON, GSAP & Canvas Confetti CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>

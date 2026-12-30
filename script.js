@@ -139,61 +139,189 @@ function initHeroEntrance() {
 
   skipBtn?.addEventListener("click", finishFlight);
 
-  // Animate both planes along quadratic Bezier curves to Dallas (114, 204) with tangent rotation
-  const priyeshProgress = { t: 0 };
-  const smritiProgress = { t: 0 };
-  const planeP = document.getElementById("plane-priyesh");
-  const planeS = document.getElementById("plane-smriti");
+  // Real 3D Orthographic Globe (India & USA only) with true great-circle flight paths
+  if (typeof d3 === "undefined" || typeof topojson === "undefined") {
+    finishFlight();
+    return;
+  }
 
-  const quadPointAndAngle = (p0, p1, p2, t) => {
-    const u = 1 - t;
-    const x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
-    const y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y;
-    const dx = 2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
-    const dy = 2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
-    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
-    return { x, y, angle };
+  const size = 420;
+  const svg = d3.select("#flight-map");
+  svg.selectAll("*").remove();
+
+  const defs = svg.append("defs");
+  const grad = defs
+    .append("radialGradient")
+    .attr("id", "globe-ocean")
+    .attr("cx", "36%")
+    .attr("cy", "30%")
+    .attr("r", "72%");
+  grad.append("stop").attr("offset", "0%").attr("stop-color", "#f7fcfa");
+  grad.append("stop").attr("offset", "60%").attr("stop-color", "#dceee9");
+  grad.append("stop").attr("offset", "100%").attr("stop-color", "#bed9d2");
+
+  const projection = d3
+    .geoOrthographic()
+    .scale(190)
+    .translate([size / 2, size / 2])
+    .rotate([-78, -22])
+    .clipAngle(90);
+
+  const geoPath = d3.geoPath(projection);
+  const g = svg.append("g");
+
+  const spherePath = g.append("path").datum({ type: "Sphere" }).attr("class", "globe-sphere");
+  const graticulePath = g.append("path").datum(d3.geoGraticule10()).attr("class", "globe-graticule");
+  const countriesGroup = g.append("g");
+  const routesGroup = g.append("g");
+  const pinsGroup = g.append("g");
+  const planesGroup = g.append("g");
+
+  // Exact real-world [longitude, latitude] coordinates
+  const mumbai = [72.8777, 19.076];
+  const bihar = [85.1376, 25.5941];
+  const dallas = [-96.797, 32.7767];
+
+  const interpPriyesh = d3.geoInterpolate(mumbai, dallas);
+  const interpSmriti = d3.geoInterpolate(bihar, dallas);
+
+  const trailP = routesGroup.append("path").attr("class", "globe-trail").attr("stroke", "#2c4433");
+  const trailS = routesGroup.append("path").attr("class", "globe-trail").attr("stroke", "#5a7d63");
+
+  const cities = [
+    { name: "Mumbai (Priyesh)", coords: mumbai, dx: -10, dy: 16, anchor: "end" },
+    { name: "Bihar (Smriti)", coords: bihar, dx: 10, dy: -8, anchor: "start" },
+    { name: "Dallas, USA ♥", coords: dallas, dx: 0, dy: 20, anchor: "middle" }
+  ];
+
+  const pinNodes = pinsGroup
+    .selectAll("g")
+    .data(cities)
+    .enter()
+    .append("g");
+  pinNodes.append("circle").attr("r", 4.5).attr("fill", "#2c4433").attr("stroke", "#ffffff").attr("stroke-width", 1.2);
+  pinNodes
+    .append("text")
+    .attr("class", "globe-label")
+    .attr("x", (d) => d.dx)
+    .attr("y", (d) => d.dy)
+    .attr("text-anchor", (d) => d.anchor)
+    .text((d) => d.name);
+
+  const planePathD =
+    "M13 0 L3.5 -2.4 L-4.5 -12 L-7.5 -12 L-3.2 -2.2 L-10.5 -1.6 L-13.5 -5.5 L-15.5 -5.5 L-13.5 0 L-15.5 5.5 L-13.5 5.5 L-10.5 1.6 L-3.2 2.2 L-7.5 12 L-4.5 12 L3.5 2.4 Z";
+
+  const makePlane = (label, color) => {
+    const grp = planesGroup.append("g");
+    const icon = grp.append("path").attr("d", planePathD).attr("fill", color).attr("stroke", "#ffffff").attr("stroke-width", 0.8);
+    grp
+      .append("text")
+      .attr("class", "globe-label")
+      .attr("y", -16)
+      .attr("text-anchor", "middle")
+      .text(label);
+    return { grp, icon };
   };
 
-  const tl = gsap.timeline({ onComplete: finishFlight });
+  const planeP = makePlane("Priyesh", "#2c4433");
+  const planeS = makePlane("Smriti", "#4f7559");
 
-  tl.to(priyeshProgress, {
-    t: 1,
-    duration: 2.6,
-    ease: "power1.inOut",
-    onUpdate: () => {
-      const pt = quadPointAndAngle({ x: 275, y: 224 }, { x: 192, y: 86 }, { x: 114, y: 204 }, priyeshProgress.t);
-      if (planeP) {
-        planeP.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-        const icon = planeP.querySelector("path");
-        icon?.setAttribute("transform", `rotate(${pt.angle.toFixed(1)})`);
-      }
+  const sampleTrail = (interp, t) => {
+    const steps = Math.max(2, Math.round(t * 48));
+    const coords = [];
+    for (let i = 0; i <= steps; i++) {
+      coords.push(interp((i / steps) * t));
     }
-  }, 0.25)
-    .to(smritiProgress, {
-      t: 1,
-      duration: 2.6,
-      ease: "power1.inOut",
-      onUpdate: () => {
-        const pt = quadPointAndAngle({ x: 326, y: 184 }, { x: 218, y: 52 }, { x: 114, y: 204 }, smritiProgress.t);
-        if (planeS) {
-          planeS.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-          const icon = planeS.querySelector("path");
-          icon?.setAttribute("transform", `rotate(${pt.angle.toFixed(1)})`);
-        }
-      }
-    }, 0.25)
-    .call(() => {
-      if (statusEl) statusEl.textContent = "Landed in Dallas! ♥";
+    return { type: "LineString", coordinates: coords };
+  };
+
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json")
+    .then((worldData) => {
+      if (finished) return;
+      const allCountries = topojson.feature(worldData, worldData.objects.countries).features;
+      // Show ONLY India (356) and United States (840) on the circular Earth
+      const focusCountries = allCountries.filter((f) => String(f.id) === "356" || String(f.id) === "840");
+
+      const countryPaths = countriesGroup
+        .selectAll("path")
+        .data(focusCountries)
+        .enter()
+        .append("path")
+        .attr("class", "globe-country");
+
+      const renderFrame = (t) => {
+        // Rotate globe smoothly from India (-78, -22) across the northern route to Dallas (97, -33)
+        const rotLon = d3.interpolateNumber(-78, 97)(t);
+        const rotLat = -22 - 28 * Math.sin(Math.PI * t) - 11 * t;
+        projection.rotate([rotLon, rotLat]);
+
+        spherePath.attr("d", geoPath);
+        graticulePath.attr("d", geoPath);
+        countryPaths.attr("d", geoPath);
+
+        trailP.datum(sampleTrail(interpPriyesh, t)).attr("d", geoPath);
+        trailS.datum(sampleTrail(interpSmriti, t)).attr("d", geoPath);
+
+        const centerGeo = projection.invert([size / 2, size / 2]);
+
+        pinNodes.each(function (d) {
+          const visible = d3.geoDistance(d.coords, centerGeo) <= Math.PI / 2;
+          const pt = projection(d.coords);
+          d3.select(this)
+            .style("display", visible && pt ? "block" : "none")
+            .attr("transform", pt ? `translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})` : null);
+        });
+
+        const placePlane = (plane, interp) => {
+          const cur = interp(t);
+          const ahead = interp(Math.min(1, t + 0.015));
+          const pt = projection(cur);
+          const ptAhead = projection(ahead);
+          const visible = d3.geoDistance(cur, centerGeo) <= Math.PI / 2;
+
+          if (visible && pt) {
+            plane.grp
+              .style("display", "block")
+              .attr("transform", `translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`);
+            if (ptAhead) {
+              const angle = (Math.atan2(ptAhead[1] - pt[1], ptAhead[0] - pt[0]) * 180) / Math.PI;
+              plane.icon.attr("transform", `rotate(${angle.toFixed(1)})`);
+            }
+          } else {
+            plane.grp.style("display", "none");
+          }
+        };
+
+        placePlane(planeP, interpPriyesh);
+        placePlane(planeS, interpSmriti);
+      };
+
+      renderFrame(0);
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ onComplete: finishFlight });
+      tl.to(state, {
+        t: 1,
+        duration: 3.6,
+        ease: "power1.inOut",
+        onUpdate: () => renderFrame(state.t)
+      })
+        .call(() => {
+          if (statusEl) statusEl.textContent = "Landed in Dallas! ♥";
+          if (typeof confetti === "function") {
+            confetti({
+              particleCount: 55,
+              spread: 65,
+              origin: { y: 0.5 },
+              colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
+            });
+          }
+        })
+        .to({}, { duration: 0.75 });
     })
-    .to("#dallas-pulse", {
-      scale: 2.1,
-      opacity: 0,
-      transformOrigin: "center",
-      duration: 0.7,
-      ease: "power2.out"
-    })
-    .to({}, { duration: 0.45 });
+    .catch(() => {
+      finishFlight();
+    });
 }
 
 /* ---------------------------------------------------------
