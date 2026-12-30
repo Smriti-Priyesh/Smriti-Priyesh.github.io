@@ -1448,51 +1448,7 @@ body.curtain-locked {
   font-size: 0.95rem;
 }
 
-/* =========================================================
-   Floating Theme Switcher
-   ========================================================= */
-.theme-switcher {
-  position: fixed;
-  bottom: 1rem;
-  right: 1rem;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.85rem;
-  border-radius: 999px;
-  background: var(--surface-panel);
-  border: 1px solid var(--gold-soft);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-royal);
-}
 
-.theme-switcher-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ivory-muted);
-}
-
-.theme-dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.theme-dot[data-theme="ivory"] { background: linear-gradient(135deg, #faf6ee, #3d5a45); }
-.theme-dot[data-theme="spring"] { background: linear-gradient(135deg, #fdf6f8, #c96a7d); }
-.theme-dot[data-theme="waterfall"] { background: linear-gradient(135deg, #eef6f7, #1f6470); }
-.theme-dot[data-theme="spring-waterfall"] { background: linear-gradient(135deg, #f1f8f5, #226b5c); }
-
-.theme-dot.active,
-.theme-dot:hover {
-  transform: scale(1.18);
-  border-color: var(--gold-bright);
-}
 
 .footer-names {
   font-family: var(--font-serif);

@@ -7,7 +7,6 @@
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3i1ij1Tk4lyhecszltl36vpGXwK4iJER2EHARNro4ZrhFCz5OOuyFqsIYJZqdXD2UDw/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeSwitcher();
   initMobileNav();
   initHeroEntrance();
   initScrollAnimations();
@@ -23,30 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFAQ();
   initRSVPForm();
 });
-
-/* ---------------------------------------------------------
-   0. Theme Switcher (Ivory & Sage, Spring, Waterfall)
-   --------------------------------------------------------- */
-function initThemeSwitcher() {
-  const dots = document.querySelectorAll(".theme-dot");
-  const saved = localStorage.getItem("wedding-theme-v2") || "ivory";
-  if (saved !== "ivory") {
-    document.documentElement.setAttribute("data-theme", saved);
-  }
-  dots.forEach((dot) => {
-    dot.classList.toggle("active", dot.dataset.theme === saved);
-    dot.addEventListener("click", () => {
-      const theme = dot.dataset.theme;
-      if (theme === "ivory") {
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.setAttribute("data-theme", theme);
-      }
-      localStorage.setItem("wedding-theme-v2", theme);
-      dots.forEach((d) => d.classList.toggle("active", d === dot));
-    });
-  });
-}
 
 /* ---------------------------------------------------------
    1. Mobile Navigation Toggle
