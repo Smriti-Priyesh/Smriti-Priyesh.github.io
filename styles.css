@@ -1323,23 +1323,38 @@ body.curtain-locked {
   display: none !important;
 }
 
-.photos-grid {
-  display: flex;
-  flex-wrap: wrap;
+.photos-portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.photos-landscape-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 400px));
   justify-content: center;
   gap: 1.25rem;
 }
 
-.photos-grid .photo-card {
-  flex: 0 1 200px;
-  width: 100%;
-  max-width: 240px;
+.photo-card-landscape .photo-frame {
+  aspect-ratio: 4 / 3;
 }
 
-@media (max-width: 520px) {
-  .photos-grid .photo-card {
-    flex: 0 1 100%;
-    max-width: 320px;
+@media (max-width: 768px) {
+  .photos-portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 240px));
+  }
+
+  .photos-landscape-grid {
+    grid-template-columns: minmax(0, 496px);
+  }
+}
+
+@media (max-width: 480px) {
+  .photos-portrait-grid {
+    grid-template-columns: minmax(0, 320px);
   }
 }
 
