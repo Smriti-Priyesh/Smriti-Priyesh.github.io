@@ -221,60 +221,46 @@ body.curtain-locked {
 
 .monogram-seal-btn {
   position: relative;
-  width: 204px;
-  height: 204px;
+  width: min(74vw, 270px);
+  height: min(74vw, 270px);
   border: none;
   background: none;
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: transform 0.28s ease;
+  transition: transform 0.3s ease;
 }
 
 .monogram-seal-btn:hover,
 .monogram-seal-btn:focus-visible {
-  transform: scale(1.07);
+  transform: scale(1.06);
   outline: none;
 }
 
-.monogram-wreath {
-  position: absolute;
-  inset: 0;
+.monogram-crest-svg {
   width: 100%;
   height: 100%;
-  color: var(--gold-primary);
-  animation: spinSlow 24s linear infinite;
+  display: block;
 }
 
-.monogram-wax {
-  width: 158px;
-  height: 158px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #6c8e74 0%, #3d5a45 55%, #233729 100%);
-  border: 2px solid rgba(250, 246, 238, 0.55);
-  box-shadow:
-    0 16px 38px rgba(30, 43, 34, 0.34),
-    inset 0 2px 6px rgba(255, 255, 255, 0.35),
-    inset 0 -5px 12px rgba(18, 30, 21, 0.45);
-  display: grid;
-  place-items: center;
+.monogram-outer-halo {
+  transform-origin: 130px 130px;
+  animation: spinSlow 36s linear infinite;
 }
 
-.monogram-letters {
+.crest-letter {
   font-family: var(--font-display);
-  font-size: 2.6rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #faf6ee;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  font-size: 56px;
+  font-weight: 600;
+  text-anchor: middle;
 }
 
-.monogram-amp {
+.crest-amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 2rem;
-  margin: 0 3px;
-  opacity: 0.9;
+  font-size: 36px;
+  text-anchor: middle;
+  opacity: 0.92;
 }
 
 .monogram-prompt {

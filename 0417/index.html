@@ -38,13 +38,87 @@
 
     <div class="monogram-center">
       <button id="open-monogram-btn" class="monogram-seal-btn" type="button" aria-label="Open invitation">
-        <svg class="monogram-wreath" viewBox="0 0 180 180" aria-hidden="true">
-          <circle cx="90" cy="90" r="82" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
-          <circle cx="90" cy="90" r="74" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <svg class="monogram-crest-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="crest-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5e7c2" />
+              <stop offset="45%" stop-color="#d4b472" />
+              <stop offset="100%" stop-color="#9e7f42" />
+            </linearGradient>
+            <radialGradient id="wax-sage" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#5a7d63" />
+              <stop offset="58%" stop-color="#334e3b" />
+              <stop offset="100%" stop-color="#1d3023" />
+            </radialGradient>
+            <filter id="crest-shadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1b2b20" flood-opacity="0.32" />
+            </filter>
+          </defs>
+
+          <!-- Outer Rotating Filigree & Pearl Halo -->
+          <g class="monogram-outer-halo" fill="none" stroke="url(#crest-gold)">
+            <circle cx="130" cy="130" r="122" stroke-width="0.9" stroke-dasharray="2 5" opacity="0.85" />
+            <circle cx="130" cy="130" r="115" stroke-width="1.2" opacity="0.9" />
+            <!-- 16 Scalloped Diamond Points -->
+            <g stroke-width="1" opacity="0.75">
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(45 130 130)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(90 130 130)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(135 130 130)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(180 130 130)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(225 130 130)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(270 130 130)" />
+              <path d="M130 6 L133 14 L130 18 L127 14 Z" fill="url(#crest-gold)" transform="rotate(315 130 130)" />
+            </g>
+          </g>
+
+          <!-- Botanical Laurel Wreath (Left & Right) -->
+          <g fill="none" stroke="#3d5a45" stroke-width="1.3" stroke-linecap="round">
+            <!-- Left Branch -->
+            <path d="M112 224 C56 212, 26 164, 34 106 C38 74, 58 48, 86 36" />
+            <g fill="#5a7d63" fill-opacity="0.32" stroke="#3d5a45" stroke-width="1">
+              <path d="M56 196 C40 192, 34 176, 48 174 C56 178, 58 188, 56 196 Z" />
+              <path d="M40 166 C24 158, 22 140, 36 142 C44 148, 44 158, 40 166 Z" />
+              <path d="M35 130 C20 118, 24 100, 36 106 C42 114, 40 124, 35 130 Z" />
+              <path d="M44 92 C34 78, 42 62, 54 70 C58 78, 52 86, 44 92 Z" />
+              <path d="M64 60 C58 44, 72 34, 80 44 C82 52, 72 58, 64 60 Z" />
+            </g>
+            <!-- Right Branch (mirrored) -->
+            <g transform="translate(260,0) scale(-1,1)">
+              <path d="M112 224 C56 212, 26 164, 34 106 C38 74, 58 48, 86 36" />
+              <g fill="#5a7d63" fill-opacity="0.32" stroke="#3d5a45" stroke-width="1">
+                <path d="M56 196 C40 192, 34 176, 48 174 C56 178, 58 188, 56 196 Z" />
+                <path d="M40 166 C24 158, 22 140, 36 142 C44 148, 44 158, 40 166 Z" />
+                <path d="M35 130 C20 118, 24 100, 36 106 C42 114, 40 124, 35 130 Z" />
+                <path d="M44 92 C34 78, 42 62, 54 70 C58 78, 52 86, 44 92 Z" />
+                <path d="M64 60 C58 44, 72 34, 80 44 C82 52, 72 58, 64 60 Z" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Top Lotus Crown -->
+          <g fill="url(#crest-gold)" stroke="#2c4433" stroke-width="0.7">
+            <path d="M130 16 C136 26, 136 36, 130 42 C124 36, 124 26, 130 16 Z" />
+            <path d="M130 40 C118 36, 110 28, 116 22 C122 24, 126 32, 130 40 Z" />
+            <path d="M130 40 C142 36, 150 28, 144 22 C138 24, 134 32, 130 40 Z" />
+          </g>
+
+          <!-- Embossed Sage Wax Medallion -->
+          <circle cx="130" cy="130" r="84" fill="url(#wax-sage)" stroke="url(#crest-gold)" stroke-width="2.6" filter="url(#crest-shadow)" />
+          <circle cx="130" cy="130" r="76" fill="none" stroke="url(#crest-gold)" stroke-width="1" stroke-dasharray="3 3" opacity="0.8" />
+          <circle cx="130" cy="130" r="70" fill="none" stroke="url(#crest-gold)" stroke-width="0.8" opacity="0.55" />
+
+          <!-- Ornamental Inner Flourishes Above & Below Monogram -->
+          <path d="M98 86 Q 130 74, 162 86" fill="none" stroke="url(#crest-gold)" stroke-width="1.1" opacity="0.8" />
+          <circle cx="130" cy="79" r="2.2" fill="url(#crest-gold)" />
+          <path d="M98 174 Q 130 186, 162 174" fill="none" stroke="url(#crest-gold)" stroke-width="1.1" opacity="0.8" />
+          <circle cx="130" cy="181" r="2.2" fill="url(#crest-gold)" />
+
+          <!-- Intertwined Ornate S & P Monogram -->
+          <text x="96" y="148" class="crest-letter" fill="url(#crest-gold)">S</text>
+          <text x="130" y="144" class="crest-amp" fill="#faf6ee">&amp;</text>
+          <text x="164" y="148" class="crest-letter" fill="url(#crest-gold)">P</text>
         </svg>
-        <span class="monogram-wax">
-          <span class="monogram-letters">S<span class="monogram-amp">&amp;</span>P</span>
-        </span>
       </button>
     </div>
   </div>
