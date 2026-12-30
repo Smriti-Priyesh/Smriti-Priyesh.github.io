@@ -4,7 +4,7 @@
  *
  * Setup steps:
  * 1. Open your Google Sheet above and add Row 1 headers:
- *    Timestamp | Name | Email | Attendance | GuestCount | Events | Dietary | Message
+ *    Timestamp | Name | Email | Attendance | GuestCount | ArrivalDate | DepartureDate | Dietary | Message
  * 2. In that Google Sheet, click Extensions -> Apps Script, paste this code, and save.
  * 3. Click Deploy -> New deployment -> Web app:
  *    - Execute as: Me
@@ -24,7 +24,8 @@ function doPost(e) {
     data.email || "",
     data.attendance || "",
     data.guestCount || "",
-    data.events || "",
+    data.arrivalDate || "",
+    data.departureDate || "",
     data.dietary || "",
     data.message || ""
   ]);

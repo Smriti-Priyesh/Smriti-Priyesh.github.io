@@ -261,36 +261,92 @@ function initDayFilter() {
 }
 
 /* ---------------------------------------------------------
-   7. Add to Calendar (.ics download)
+   7. Add to Calendar (Google, Apple/iPhone .ics, Outlook)
    --------------------------------------------------------- */
+function toUtcIcsString(localIso) {
+  // Dallas in April is CDT (UTC-5)
+  const dt = new Date(`${localIso.slice(0, 4)}-${localIso.slice(4, 6)}-${localIso.slice(6, 8)}T${localIso.slice(9, 11)}:${localIso.slice(11, 13)}:00-05:00`);
+  return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
+
+function toIsoWithOffset(localIso) {
+  return `${localIso.slice(0, 4)}-${localIso.slice(4, 6)}-${localIso.slice(6, 8)}T${localIso.slice(9, 11)}:${localIso.slice(11, 13)}:00-05:00`;
+}
+
 function initCalendarButtons() {
+  const modal = document.getElementById("calendar-modal");
+  const titleEl = document.getElementById("calendar-modal-title");
+  const googleLink = document.getElementById("cal-google-link");
+  const outlookLink = document.getElementById("cal-outlook-link");
+  const icsBtn = document.getElementById("cal-ics-btn");
+  const closeBtn = document.getElementById("calendar-modal-close");
+  if (!modal) return;
+
+  const location = "The Westin Dallas Stonebriar Golf Resort & Spa, 1549 Legacy Dr, Frisco, TX 75034";
+  let activeEvent = null;
+
   document.querySelectorAll(".btn-calendar").forEach((btn) => {
     btn.addEventListener("click", () => {
       const { title, start, end, desc } = btn.dataset;
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Smriti and Priyesh Wedding//EN",
-        "BEGIN:VEVENT",
-        `DTSTART;TZID=America/Chicago:${start}`,
-        `DTEND;TZID=America/Chicago:${end}`,
-        `SUMMARY:${title}`,
-        `DESCRIPTION:${desc}`,
-        "LOCATION:The Westin Dallas Stonebriar Golf Resort & Spa, 1549 Legacy Dr, Frisco, TX 75034",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
+      const startUtc = toUtcIcsString(start);
+      const endUtc = toUtcIcsString(end);
+      activeEvent = { title, startUtc, endUtc, desc };
 
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      titleEl.textContent = title;
+      googleLink.href =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+        `&text=${encodeURIComponent(title)}` +
+        `&dates=${startUtc}/${endUtc}` +
+        `&details=${encodeURIComponent(desc)}` +
+        `&location=${encodeURIComponent(location)}`;
+
+      outlookLink.href =
+        `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent` +
+        `&subject=${encodeURIComponent(title)}` +
+        `&startdt=${encodeURIComponent(toIsoWithOffset(start))}` +
+        `&enddt=${encodeURIComponent(toIsoWithOffset(end))}` +
+        `&body=${encodeURIComponent(desc)}` +
+        `&location=${encodeURIComponent(location)}`;
+
+      modal.hidden = false;
     });
+  });
+
+  icsBtn?.addEventListener("click", () => {
+    if (!activeEvent) return;
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Smriti and Priyesh Wedding//EN",
+      "BEGIN:VEVENT",
+      `UID:${Date.now()}@smritiandpriyesh`,
+      `DTSTAMP:${toUtcIcsString("20270416T110000")}`,
+      `DTSTART:${activeEvent.startUtc}`,
+      `DTEND:${activeEvent.endUtc}`,
+      `SUMMARY:${activeEvent.title}`,
+      `DESCRIPTION:${activeEvent.desc}`,
+      `LOCATION:${location}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${activeEvent.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  const close = () => {
+    modal.hidden = true;
+  };
+  closeBtn?.addEventListener("click", close);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
   });
 }
 
@@ -341,14 +397,18 @@ function initRSVPForm() {
   const successBox = document.getElementById("rsvp-success");
   const errorBox = document.getElementById("form-error");
   const attendanceSelect = document.getElementById("attendance");
-  const eventsGroup = document.getElementById("events-checkbox-group");
+  const travelDatesRow = document.getElementById("travel-dates-row");
+  const arrivalInput = document.getElementById("arrival-date");
+  const departureInput = document.getElementById("departure-date");
   const submitBtn = document.getElementById("rsvp-submit-btn");
   const resetBtn = document.getElementById("rsvp-reset-btn");
   if (!form) return;
 
   attendanceSelect?.addEventListener("change", () => {
     const declined = attendanceSelect.value === "Regretfully Declines";
-    eventsGroup.style.display = declined ? "none" : "flex";
+    travelDatesRow.style.display = declined ? "none" : "grid";
+    arrivalInput.required = !declined;
+    departureInput.required = !declined;
   });
 
   form.addEventListener("submit", async (e) => {
@@ -359,14 +419,19 @@ function initRSVPForm() {
     const email = document.getElementById("guest-email").value.trim();
     const attendance = attendanceSelect.value;
     const guestCount = document.getElementById("guest-count").value;
+    const arrivalDate = arrivalInput.value;
+    const departureDate = departureInput.value;
     const dietary = document.getElementById("dietary").value.trim();
     const message = document.getElementById("message").value.trim();
-    const checkedEvents = Array.from(
-      form.querySelectorAll('input[name="events"]:checked')
-    ).map((el) => el.value);
 
     if (!name || !email || !email.includes("@")) {
       errorBox.textContent = "Please enter your full name and a valid email address.";
+      errorBox.hidden = false;
+      return;
+    }
+
+    if (attendance === "Joyfully Accepts" && (!arrivalDate || !departureDate)) {
+      errorBox.textContent = "Please select both your arrival day and departure day.";
       errorBox.hidden = false;
       return;
     }
@@ -376,7 +441,8 @@ function initRSVPForm() {
       email,
       attendance,
       guestCount: attendance === "Regretfully Declines" ? "0" : guestCount,
-      events: attendance === "Regretfully Declines" ? "None" : checkedEvents.join(", "),
+      arrivalDate: attendance === "Regretfully Declines" ? "" : arrivalDate,
+      departureDate: attendance === "Regretfully Declines" ? "" : departureDate,
       dietary: dietary || "None",
       message: message || ""
     };
@@ -397,7 +463,7 @@ function initRSVPForm() {
       document.getElementById("confirm-name").textContent = name;
       document.getElementById("confirm-summary").textContent =
         attendance === "Joyfully Accepts"
-          ? `We have recorded ${guestCount} guest(s) for: ${payload.events || "the celebrations"}. We can't wait to celebrate with you in Dallas!`
+          ? `We have recorded ${guestCount} guest(s) arriving ${arrivalDate} and departing ${departureDate}. We can't wait to celebrate with you in Dallas!`
           : "We will miss you in Dallas, and thank you for sending your love and wishes!";
 
       document.getElementById("preview-mode-note").hidden = Boolean(GOOGLE_SCRIPT_URL);
@@ -423,7 +489,9 @@ function initRSVPForm() {
 
   resetBtn?.addEventListener("click", () => {
     form.reset();
-    eventsGroup.style.display = "flex";
+    travelDatesRow.style.display = "grid";
+    arrivalInput.required = true;
+    departureInput.required = true;
     successBox.hidden = true;
     form.hidden = false;
   });

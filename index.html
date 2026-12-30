@@ -312,6 +312,20 @@
       </div>
     </div>
 
+    <!-- Add to Calendar Modal (iPhone, Google, Outlook) -->
+    <div id="calendar-modal" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Add to Calendar">
+      <div class="calendar-modal-card">
+        <button type="button" id="calendar-modal-close" class="calendar-modal-close" aria-label="Close calendar options">&times;</button>
+        <p class="section-kicker">Save the Date</p>
+        <h3 id="calendar-modal-title" class="calendar-modal-title">Add to Calendar</h3>
+        <div class="calendar-modal-actions">
+          <a id="cal-google-link" class="btn btn-gold btn-full" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <button id="cal-ics-btn" type="button" class="btn btn-outline btn-full">Apple Calendar / iPhone (.ics)</button>
+          <a id="cal-outlook-link" class="btn btn-outline btn-full" target="_blank" rel="noopener noreferrer">Outlook Calendar</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Venue & Travel Section -->
     <section id="venue" class="section venue-section">
       <div class="container">
@@ -462,25 +476,15 @@
               </div>
             </div>
 
-            <div class="form-group" id="events-checkbox-group">
-              <span class="group-label">Events Attending</span>
-              <div class="checkbox-grid">
-                <label class="checkbox-pill">
-                  <input type="checkbox" name="events" value="Haldi (Apr 16, 11 AM)" checked />
-                  <span>Haldi • Apr 16 (11 AM)</span>
-                </label>
-                <label class="checkbox-pill">
-                  <input type="checkbox" name="events" value="Sangeet (Apr 16, 5 PM)" checked />
-                  <span>Sangeet • Apr 16 (5 PM)</span>
-                </label>
-                <label class="checkbox-pill">
-                  <input type="checkbox" name="events" value="Wedding (Apr 17, 11 AM)" checked />
-                  <span>Wedding • Apr 17 (11 AM)</span>
-                </label>
-                <label class="checkbox-pill">
-                  <input type="checkbox" name="events" value="Reception (Apr 17, 5 PM)" checked />
-                  <span>Reception • Apr 17 (5 PM)</span>
-                </label>
+            <div class="form-row" id="travel-dates-row">
+              <div class="form-group">
+                <label for="arrival-date">Arrival Day <span class="req">*</span></label>
+                <input type="date" id="arrival-date" name="arrivalDate" min="2027-04-10" max="2027-04-25" required />
+              </div>
+
+              <div class="form-group">
+                <label for="departure-date">Departure Day <span class="req">*</span></label>
+                <input type="date" id="departure-date" name="departureDate" min="2027-04-10" max="2027-04-25" required />
               </div>
             </div>
 
