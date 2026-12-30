@@ -165,10 +165,8 @@ body.curtain-locked {
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background:
-    radial-gradient(circle at center, rgba(255, 253, 249, 0.7) 0%, rgba(236, 242, 235, 0.95) 100%),
-    linear-gradient(180deg, var(--curtain-b) 0%, var(--curtain-a) 55%, var(--curtain-c) 100%);
-  box-shadow: inset 0 0 60px rgba(44, 68, 51, 0.14);
+  background: linear-gradient(180deg, #f8f5ec 0%, #f3eee1 55%, #eae3d2 100%);
+  box-shadow: inset 0 0 60px rgba(44, 68, 51, 0.1);
   backface-visibility: hidden;
   transform-style: preserve-3d;
 }
@@ -221,8 +219,8 @@ body.curtain-locked {
 
 .monogram-seal-btn {
   position: relative;
-  width: min(74vw, 270px);
-  height: min(74vw, 270px);
+  width: min(82vw, 340px);
+  height: min(82vw, 340px);
   border: none;
   background: none;
   cursor: pointer;
@@ -233,34 +231,17 @@ body.curtain-locked {
 
 .monogram-seal-btn:hover,
 .monogram-seal-btn:focus-visible {
-  transform: scale(1.06);
+  transform: scale(1.05);
   outline: none;
 }
 
-.monogram-crest-svg {
+.monogram-seal-img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
   display: block;
-}
-
-.monogram-outer-halo {
-  transform-origin: 130px 130px;
-  animation: spinSlow 36s linear infinite;
-}
-
-.crest-letter {
-  font-family: var(--font-display);
-  font-size: 56px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-
-.crest-amp {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 36px;
-  text-anchor: middle;
-  opacity: 0.92;
 }
 
 .monogram-prompt {
