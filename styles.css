@@ -3,30 +3,31 @@
    Responsive across Mobile (360px+) and Laptop/Desktop
    ========================================================= */
 :root {
-  --maroon-deep: #f5f2fa;
-  --maroon-royal: #eae3f5;
-  --maroon-rich: #dcd2ee;
-  --maroon-card: rgba(255, 253, 255, 0.9);
-  --surface-panel: rgba(245, 242, 250, 0.92);
+  color-scheme: light only;
+  --maroon-deep: #f6f3fc;
+  --maroon-royal: #ece6f8;
+  --maroon-rich: #dfd6f2;
+  --maroon-card: rgba(255, 253, 255, 0.92);
+  --surface-panel: rgba(246, 243, 252, 0.94);
   --surface-input: #ffffff;
-  --surface-pill: rgba(232, 225, 245, 0.85);
-  --curtain-a: #e2daf0;
-  --curtain-b: #f3effa;
-  --curtain-c: #d3c7e8;
-  --glow-a: rgba(124, 96, 168, 0.16);
-  --glow-b: rgba(182, 184, 206, 0.24);
-  --gold-primary: #6d5494;
-  --gold-bright: #4e3873;
-  --gold-soft: rgba(109, 84, 148, 0.26);
-  --ivory: #231d30;
-  --ivory-muted: #594f6b;
-  --btn-text: #faf8ff;
+  --surface-pill: rgba(235, 229, 248, 0.88);
+  --curtain-a: #e7dff6;
+  --curtain-b: #f4f0fc;
+  --curtain-c: #d9cef0;
+  --glow-a: rgba(155, 133, 196, 0.18);
+  --glow-b: rgba(196, 194, 218, 0.25);
+  --gold-primary: #8b74bd;
+  --gold-bright: #6f58a3;
+  --gold-soft: rgba(139, 116, 189, 0.3);
+  --ivory: #241f33;
+  --ivory-muted: #544b6e;
+  --btn-text: #ffffff;
   --font-display: "Cinzel", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-lg: 20px;
   --radius-md: 12px;
-  --shadow-royal: 0 18px 42px rgba(78, 56, 115, 0.12);
+  --shadow-royal: 0 18px 42px rgba(111, 88, 163, 0.12);
 }
 
 /* Theme 2: Spring Blossom */
@@ -477,24 +478,17 @@ body.curtain-locked {
 }
 
 .shimmer-text {
-  background: linear-gradient(
-    105deg,
-    var(--ivory) 0%,
-    var(--ivory) 35%,
-    var(--gold-primary) 48%,
-    var(--ivory) 62%,
-    var(--ivory) 100%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: foilShimmer 5.5s linear infinite;
+  color: var(--ivory);
+  text-shadow: 0 2px 18px rgba(139, 116, 189, 0.25);
+  animation: lavenderGlow 4.5s ease-in-out infinite;
 }
 
-@keyframes foilShimmer {
-  to {
-    background-position: 220% center;
+@keyframes lavenderGlow {
+  0%, 100% {
+    text-shadow: 0 2px 16px rgba(139, 116, 189, 0.2);
+  }
+  50% {
+    text-shadow: 0 2px 26px rgba(139, 116, 189, 0.5);
   }
 }
 
@@ -1352,7 +1346,7 @@ body.curtain-locked {
   justify-content: center;
   gap: 1.25rem;
   max-width: 1060px;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto;
 }
 
 .photos-portrait-grid .photo-card {
@@ -1360,24 +1354,9 @@ body.curtain-locked {
   width: 100%;
 }
 
-.photos-landscape-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 500px));
-  justify-content: center;
-  gap: 1.25rem;
-}
-
-.photo-card-landscape .photo-frame {
-  aspect-ratio: 4 / 3;
-}
-
 @media (max-width: 768px) {
   .photos-portrait-grid {
     grid-template-columns: repeat(2, minmax(0, 240px));
-  }
-
-  .photos-landscape-grid {
-    grid-template-columns: minmax(0, 496px);
   }
 }
 
