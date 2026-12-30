@@ -1390,6 +1390,10 @@ body.curtain-locked {
   display: block;
 }
 
+.photo-frame img.focus-bottom {
+  object-position: center 88%;
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
