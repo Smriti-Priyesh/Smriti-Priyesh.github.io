@@ -1317,6 +1317,10 @@ body.curtain-locked {
   color: var(--ivory-muted);
 }
 
+.is-photos-hidden {
+  display: none !important;
+}
+
 .photos-grid {
   display: flex;
   flex-wrap: wrap;

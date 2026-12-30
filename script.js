@@ -26,25 +26,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ---------------------------------------------------------
-   0. Photo Version Toggle (/sp/ or ?sp or ?photos=off)
+   0. Photo Version Toggle (Photos shown only on /0417/)
    --------------------------------------------------------- */
 function initPhotoVisibility() {
   const params = new URLSearchParams(window.location.search);
-  const photosParam = (params.get("photos") || "").toLowerCase();
-  const isNoPhotos =
-    Boolean(window.HIDE_PHOTOS) ||
-    params.has("sp") ||
-    window.location.pathname.includes("/sp") ||
-    photosParam === "off" ||
-    photosParam === "no" ||
-    photosParam === "false";
+  const showPhotos =
+    Boolean(window.SHOW_PHOTOS) ||
+    params.has("0417") ||
+    window.location.pathname.includes("/0417");
 
-  if (isNoPhotos) {
-    const photosSection = document.getElementById("photos");
-    if (photosSection) photosSection.style.display = "none";
-    document.querySelectorAll('a[href="#photos"]').forEach((link) => {
-      const li = link.closest("li");
-      if (li) li.style.display = "none";
+  if (showPhotos) {
+    document.querySelectorAll(".is-photos-hidden").forEach((el) => {
+      el.classList.remove("is-photos-hidden");
     });
   }
 }
