@@ -481,7 +481,7 @@ body.curtain-locked {
   position: absolute;
   inset: 0;
   background: url("Photos/invite-border.jpg") center / 100% 100% no-repeat;
-  opacity: 0.45;
+  opacity: 0.92;
   pointer-events: none;
   z-index: 0;
 }
