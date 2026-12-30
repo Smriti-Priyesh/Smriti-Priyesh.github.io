@@ -299,14 +299,14 @@ function initCalendarButtons() {
    --------------------------------------------------------- */
 function initLightbox() {
   const lightbox = document.getElementById("photo-lightbox");
-  const preview = document.getElementById("lightbox-preview");
+  const imgEl = document.getElementById("lightbox-img");
   const caption = document.getElementById("lightbox-caption");
   const closeBtn = document.getElementById("lightbox-close");
-  if (!lightbox) return;
+  if (!lightbox || !imgEl) return;
 
   document.querySelectorAll(".photo-card").forEach((card) => {
     card.addEventListener("click", () => {
-      preview.style.background = card.dataset.gradient || "";
+      imgEl.src = card.dataset.src || "";
       caption.textContent = card.dataset.caption || "";
       lightbox.hidden = false;
     });
@@ -314,6 +314,7 @@ function initLightbox() {
 
   const close = () => {
     lightbox.hidden = true;
+    imgEl.src = "";
   };
   closeBtn?.addEventListener("click", close);
   lightbox.addEventListener("click", (e) => {
