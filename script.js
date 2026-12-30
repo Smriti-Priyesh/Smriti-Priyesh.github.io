@@ -64,12 +64,11 @@ function initMobileNav() {
 }
 
 /* ---------------------------------------------------------
-   2. 3D Gatefold Card Opening with S&P Monogram Seal
+   2. Luxury 3D Envelope Opening with S&P Monogram Seal
    --------------------------------------------------------- */
 function initHeroEntrance() {
   const cardOverlay = document.getElementById("card-intro");
   const openBtn = document.getElementById("open-monogram-btn");
-  const skipBtn = document.getElementById("skip-card-btn");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!cardOverlay) return;
@@ -80,16 +79,16 @@ function initHeroEntrance() {
 
   document.body.classList.add("curtain-locked");
 
-  const openCard = () => {
+  const openEnvelope = () => {
     if (cardOverlay.dataset.opening === "true") return;
     cardOverlay.dataset.opening = "true";
 
     if (typeof confetti === "function") {
       confetti({
-        particleCount: 45,
-        spread: 65,
-        origin: { y: 0.52 },
-        colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
+        particleCount: 50,
+        spread: 68,
+        origin: { y: 0.5 },
+        colors: ["#3D5A45", "#C8A862", "#9BB5A2", "#FAF6EE"]
       });
     }
 
@@ -100,40 +99,54 @@ function initHeroEntrance() {
       }
     });
 
-    tl.to(".monogram-center", {
-      scale: 0.86,
+    tl.to(openBtn, {
+      scale: 1.12,
       opacity: 0,
-      duration: 0.42,
+      duration: 0.4,
       ease: "power2.in"
     })
       .to(
-        ".card-door-left",
-        { rotateY: -110, opacity: 0.2, duration: 1.15, ease: "power3.inOut" },
-        "-=0.1"
+        ".envelope-flap",
+        {
+          rotateX: 175,
+          duration: 0.8,
+          ease: "power2.inOut"
+        },
+        "-=0.15"
       )
       .to(
-        ".card-door-right",
-        { rotateY: 110, opacity: 0.2, duration: 1.15, ease: "power3.inOut" },
-        "<"
+        ".envelope-letter",
+        {
+          y: -115,
+          scale: 1.06,
+          duration: 0.75,
+          ease: "power3.out"
+        },
+        "-=0.3"
+      )
+      .to(
+        cardOverlay,
+        {
+          opacity: 0,
+          duration: 0.55,
+          ease: "power2.out"
+        },
+        "-=0.15"
       )
       .from(
         ".hero-anim",
         {
-          y: 22,
+          y: 20,
           opacity: 0,
-          duration: 0.72,
-          stagger: 0.09,
+          duration: 0.7,
+          stagger: 0.08,
           ease: "power2.out"
         },
-        "-=0.5"
+        "-=0.35"
       );
   };
 
-  openBtn?.addEventListener("click", openCard);
-  skipBtn?.addEventListener("click", () => {
-    cardOverlay.style.display = "none";
-    document.body.classList.remove("curtain-locked");
-  });
+  openBtn?.addEventListener("click", openEnvelope);
 }
 
 /* ---------------------------------------------------------
