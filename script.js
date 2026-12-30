@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollAnimations();
   initScrollProgress();
   initClickRipples();
+  initSparkleTrail();
   initCardTilt();
   initBlessingCounter();
   initAmbientParticles();
@@ -191,6 +192,26 @@ function initScrollAnimations() {
     y: -70,
     x: 20
   });
+
+  // 4. Animated Divider & Card Border Draw-In on Scroll
+  gsap.utils.toArray(".gold-divider").forEach((div) => {
+    gsap.from(div, {
+      scrollTrigger: { trigger: div, start: "top 88%", once: true },
+      scaleX: 0,
+      duration: 0.85,
+      ease: "power2.out"
+    });
+  });
+
+  gsap.utils.toArray(".story-card, .venue-info-card, .venue-visual-card, .rsvp-card").forEach((card) => {
+    gsap.from(card, {
+      scrollTrigger: { trigger: card, start: "top 86%", once: true },
+      boxShadow: "0 0 0 0 rgba(109, 84, 148, 0)",
+      scale: 0.97,
+      duration: 0.75,
+      ease: "power2.out"
+    });
+  });
 }
 
 /* ---------------------------------------------------------
@@ -216,6 +237,25 @@ function initClickRipples() {
     ring.style.top = `${e.clientY}px`;
     document.body.appendChild(ring);
     ring.addEventListener("animationend", () => ring.remove());
+  });
+}
+
+function initSparkleTrail() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let lastTime = 0;
+  document.addEventListener("mousemove", (e) => {
+    const now = performance.now();
+    if (now - lastTime < 45) return;
+    lastTime = now;
+
+    const dot = document.createElement("span");
+    dot.className = "cursor-sparkle";
+    dot.style.left = `${e.clientX}px`;
+    dot.style.top = `${e.clientY}px`;
+    document.body.appendChild(dot);
+    dot.addEventListener("animationend", () => dot.remove());
   });
 }
 
@@ -272,7 +312,7 @@ function initBlessingCounter() {
 }
 
 /* ---------------------------------------------------------
-   4. Ambient Cascading Waterfall Animation
+   4. Ambient Waterfall Streams & Drifting Lavender Petals
    --------------------------------------------------------- */
 function initAmbientParticles() {
   const canvas = document.getElementById("ambient-canvas");
@@ -281,7 +321,9 @@ function initAmbientParticles() {
 
   const ctx = canvas.getContext("2d");
   const streams = [];
-  const count = window.innerWidth < 768 ? 36 : 75;
+  const petals = [];
+  const count = window.innerWidth < 768 ? 32 : 65;
+  const petalCount = window.innerWidth < 768 ? 8 : 16;
 
   const resize = () => {
     canvas.width = window.innerWidth;
@@ -301,8 +343,26 @@ function initAmbientParticles() {
     });
   }
 
+  for (let i = 0; i < petalCount; i++) {
+    petals.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      rx: Math.random() * 4.5 + 3.5,
+      ry: Math.random() * 2.5 + 2,
+      vy: Math.random() * 0.55 + 0.35,
+      vx: Math.random() * 0.4 + 0.15,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.025,
+      swayOffset: Math.random() * Math.PI * 2,
+      alpha: Math.random() * 0.35 + 0.22
+    });
+  }
+
+  let frame = 0;
   const tick = () => {
+    frame += 0.02;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     for (const s of streams) {
       s.y += s.vy;
       if (s.y - s.len > canvas.height) {
@@ -320,6 +380,25 @@ function initAmbientParticles() {
       ctx.lineTo(s.x, s.y);
       ctx.stroke();
     }
+
+    for (const p of petals) {
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(frame + p.swayOffset) * 0.35;
+      p.rot += p.vRot;
+      if (p.y > canvas.height + 15 || p.x > canvas.width + 15) {
+        p.y = -15;
+        p.x = Math.random() * canvas.width;
+      }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(158, 137, 194, ${p.alpha})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
     requestAnimationFrame(tick);
   };
   tick();
@@ -608,8 +687,27 @@ function initRSVPForm() {
       if (rsvpCalBtn) {
         rsvpCalBtn.hidden = attendance !== "Joyfully Accepts";
       }
-      form.hidden = true;
-      successBox.hidden = false;
+
+      const rsvpCard = form.closest(".rsvp-card");
+      if (typeof gsap !== "undefined" && rsvpCard) {
+        gsap.to(rsvpCard, {
+          rotationY: 90,
+          duration: 0.28,
+          ease: "power2.in",
+          onComplete: () => {
+            form.hidden = true;
+            successBox.hidden = false;
+            gsap.fromTo(
+              rsvpCard,
+              { rotationY: -90 },
+              { rotationY: 0, duration: 0.35, ease: "power2.out" }
+            );
+          }
+        });
+      } else {
+        form.hidden = true;
+        successBox.hidden = false;
+      }
 
       if (typeof confetti === "function") {
         confetti({

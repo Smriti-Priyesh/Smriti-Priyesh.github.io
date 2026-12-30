@@ -1229,6 +1229,41 @@ body.curtain-locked {
   gap: 0.35rem;
 }
 
+.cursor-sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #c7c3d8 55%, transparent 100%);
+  box-shadow: 0 0 8px rgba(165, 162, 194, 0.9);
+  pointer-events: none;
+  z-index: 96;
+  transform: translate(-50%, -50%);
+  animation: sparkleFade 0.7s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -85%) scale(0.2);
+  }
+}
+
+.rsvp-card {
+  transform-style: preserve-3d;
+}
+
+.rsvp-success {
+  border: 1.5px solid rgba(165, 162, 194, 0.65);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.25rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(232, 225, 245, 0.65));
+}
+
 /* =========================================================
    Dress Codes, Photos & FAQ Sections
    ========================================================= */
