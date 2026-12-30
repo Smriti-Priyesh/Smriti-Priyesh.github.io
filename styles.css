@@ -1108,6 +1108,29 @@ body.curtain-locked {
   accent-color: var(--gold-primary);
 }
 
+.comment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.comment-chip {
+  background: var(--surface-pill);
+  border: 1px solid var(--gold-soft);
+  color: var(--ivory);
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.comment-chip:hover {
+  background: var(--gold-primary);
+  color: var(--btn-text);
+}
+
 .form-error {
   color: #ffb3b3;
   background: rgba(160, 20, 35, 0.35);

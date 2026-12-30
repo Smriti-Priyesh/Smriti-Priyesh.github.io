@@ -639,7 +639,22 @@ function initRSVPForm() {
   const departureInput = document.getElementById("departure-date");
   const submitBtn = document.getElementById("rsvp-submit-btn");
   const resetBtn = document.getElementById("rsvp-reset-btn");
+  const messageBox = document.getElementById("message");
   if (!form) return;
+
+  document.querySelectorAll(".comment-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (!messageBox) return;
+      const text = chip.dataset.text || "";
+      const current = messageBox.value.trim();
+      if (!current) {
+        messageBox.value = text;
+      } else if (!current.includes(text)) {
+        messageBox.value = `${current} — ${text}`;
+      }
+      messageBox.focus();
+    });
+  });
 
   attendanceSelect?.addEventListener("change", () => {
     const declined = attendanceSelect.value === "Regretfully Declines";
