@@ -1470,12 +1470,12 @@ body.curtain-locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 25%;
   display: block;
 }
 
 .photo-frame img.focus-bottom {
-  object-position: center 88%;
+  object-position: center 85%;
 }
 
 .lightbox {
