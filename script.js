@@ -139,37 +139,48 @@ function initHeroEntrance() {
 
   skipBtn?.addEventListener("click", finishFlight);
 
-  // Animate both planes along quadratic Bezier curves to Dallas (168, 182)
+  // Animate both planes along quadratic Bezier curves to Dallas (114, 204) with tangent rotation
   const priyeshProgress = { t: 0 };
   const smritiProgress = { t: 0 };
   const planeP = document.getElementById("plane-priyesh");
   const planeS = document.getElementById("plane-smriti");
 
-  const quadPoint = (p0, p1, p2, t) => {
+  const quadPointAndAngle = (p0, p1, p2, t) => {
     const u = 1 - t;
     const x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
     const y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y;
-    return { x, y };
+    const dx = 2 * u * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+    const dy = 2 * u * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+    return { x, y, angle };
   };
 
   const tl = gsap.timeline({ onComplete: finishFlight });
 
   tl.to(priyeshProgress, {
     t: 1,
-    duration: 2.5,
+    duration: 2.6,
     ease: "power1.inOut",
     onUpdate: () => {
-      const pt = quadPoint({ x: 618, y: 242 }, { x: 395, y: 62 }, { x: 168, y: 182 }, priyeshProgress.t);
-      planeP?.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+      const pt = quadPointAndAngle({ x: 275, y: 224 }, { x: 192, y: 86 }, { x: 114, y: 204 }, priyeshProgress.t);
+      if (planeP) {
+        planeP.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        const icon = planeP.querySelector("path");
+        icon?.setAttribute("transform", `rotate(${pt.angle.toFixed(1)})`);
+      }
     }
   }, 0.25)
     .to(smritiProgress, {
       t: 1,
-      duration: 2.5,
+      duration: 2.6,
       ease: "power1.inOut",
       onUpdate: () => {
-        const pt = quadPoint({ x: 668, y: 198 }, { x: 425, y: 24 }, { x: 168, y: 182 }, smritiProgress.t);
-        planeS?.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        const pt = quadPointAndAngle({ x: 326, y: 184 }, { x: 218, y: 52 }, { x: 114, y: 204 }, smritiProgress.t);
+        if (planeS) {
+          planeS.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+          const icon = planeS.querySelector("path");
+          icon?.setAttribute("transform", `rotate(${pt.angle.toFixed(1)})`);
+        }
       }
     }, 0.25)
     .call(() => {

@@ -187,11 +187,19 @@ body.curtain-locked {
 }
 
 .flight-map-svg {
-  width: 100%;
+  width: min(100%, 380px);
   height: auto;
-  border-radius: var(--radius-md);
-  background: linear-gradient(180deg, #eaf3f0 0%, #f7f4ec 100%);
-  border: 1px solid var(--gold-soft);
+  display: block;
+  margin: 0 auto;
+}
+
+.country-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: var(--gold-bright);
+  text-anchor: middle;
 }
 
 .city-pin text,

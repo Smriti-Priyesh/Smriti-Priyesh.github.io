@@ -33,57 +33,79 @@
       <p class="flight-kicker">Two Journeys, One Destination</p>
       <h2 class="flight-title">Mumbai &amp; Bihar → Dallas, USA</h2>
 
-      <svg id="flight-map" class="flight-map-svg" viewBox="0 0 800 380" aria-hidden="true">
-        <!-- Soft Cartoon Continents -->
-        <g class="map-land" fill="rgba(61, 90, 69, 0.16)" stroke="rgba(61, 90, 69, 0.35)" stroke-width="1.5">
-          <!-- North America -->
-          <path d="M55 78 C95 52, 185 48, 250 75 C275 95, 260 135, 232 162 C215 190, 200 222, 175 232 C145 235, 118 205, 92 178 C65 150, 40 112, 55 78 Z" />
-          <!-- South America -->
-          <path d="M210 245 C245 245, 275 275, 260 322 C248 355, 218 362, 202 335 C188 308, 185 262, 210 245 Z" />
-          <!-- Europe & Africa -->
-          <path d="M385 68 C425 55, 475 68, 488 102 C480 125, 445 135, 412 128 C388 122, 372 95, 385 68 Z" />
-          <path d="M398 145 C445 140, 495 162, 505 210 C502 265, 468 318, 438 320 C412 315, 392 262, 388 212 C382 175, 382 152, 398 145 Z" />
-          <!-- Asia & India -->
-          <path d="M500 68 C575 45, 695 52, 748 96 C762 135, 735 178, 695 195 C675 218, 658 258, 638 262 C618 258, 608 220, 588 195 C548 182, 505 152, 495 112 C490 92, 488 76, 500 68 Z" />
-          <!-- Australia -->
-          <path d="M675 275 C715 268, 755 288, 748 322 C740 348, 695 352, 672 328 C662 308, 662 282, 675 275 Z" />
+      <svg id="flight-map" class="flight-map-svg flight-globe-svg" viewBox="0 0 440 440" aria-hidden="true">
+        <defs>
+          <radialGradient id="ocean-grad" cx="38%" cy="32%" r="70%">
+            <stop offset="0%" stop-color="#f5fbf9" />
+            <stop offset="65%" stop-color="#dcece7" />
+            <stop offset="100%" stop-color="#c3dcd5" />
+          </radialGradient>
+          <clipPath id="earth-clip">
+            <circle cx="220" cy="220" r="196" />
+          </clipPath>
+        </defs>
+
+        <!-- Circular Earth Ocean -->
+        <circle cx="220" cy="220" r="196" fill="url(#ocean-grad)" stroke="rgba(61, 90, 69, 0.45)" stroke-width="2" />
+
+        <g clip-path="url(#earth-clip)">
+          <!-- Subtle Globe Latitude / Longitude Lines -->
+          <g fill="none" stroke="rgba(61, 90, 69, 0.14)" stroke-width="1">
+            <ellipse cx="220" cy="220" rx="196" ry="68" />
+            <ellipse cx="220" cy="220" rx="196" ry="135" />
+            <ellipse cx="220" cy="220" rx="85" ry="196" />
+            <line x1="220" y1="24" x2="220" y2="416" />
+            <line x1="24" y1="220" x2="416" y2="220" />
+          </g>
+
+          <!-- Accurate USA Silhouette (Left) -->
+          <path
+            d="M44 152 L72 146 L112 148 L142 152 L162 145 L178 152 L182 162 L172 174 L162 188 L155 204 L160 222 L152 226 L146 210 L132 208 L118 214 L112 228 L104 226 L98 214 L82 208 L64 202 L50 188 L42 170 Z"
+            fill="rgba(61, 90, 69, 0.24)"
+            stroke="rgba(61, 90, 69, 0.65)"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <text x="108" y="176" class="country-label">USA</text>
+
+          <!-- Accurate India Silhouette (Right) -->
+          <path
+            d="M286 146 L300 138 L314 148 L312 162 L326 172 L344 176 L356 170 L368 178 L362 192 L348 192 L340 202 L332 218 L316 238 L302 268 L294 282 L286 266 L276 236 L274 214 L262 204 L254 192 L268 184 L274 172 L280 158 Z"
+            fill="rgba(61, 90, 69, 0.24)"
+            stroke="rgba(61, 90, 69, 0.65)"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <text x="302" y="218" class="country-label">INDIA</text>
         </g>
 
-        <!-- Cute Cartoon Clouds -->
-        <g fill="rgba(255, 255, 255, 0.78)">
-          <ellipse cx="320" cy="82" rx="22" ry="10" />
-          <ellipse cx="334" cy="78" rx="14" ry="9" />
-          <ellipse cx="535" cy="245" rx="20" ry="9" />
-          <ellipse cx="548" cy="241" rx="13" ry="8" />
-        </g>
-
-        <!-- Flight Arcs -->
-        <path id="arc-priyesh" class="flight-arc" d="M618 242 Q 395 62, 168 182" fill="none" stroke="#3d5a45" stroke-width="2.5" stroke-dasharray="6 6" />
-        <path id="arc-smriti" class="flight-arc" d="M668 198 Q 425 24, 168 182" fill="none" stroke="#6f8f76" stroke-width="2.5" stroke-dasharray="6 6" />
+        <!-- Curved Flight Arcs -->
+        <path id="arc-priyesh" class="flight-arc" d="M275 224 Q 192 86, 114 204" fill="none" stroke="#2c4433" stroke-width="2.2" stroke-dasharray="5 5" />
+        <path id="arc-smriti" class="flight-arc" d="M326 184 Q 218 52, 114 204" fill="none" stroke="#5a7d63" stroke-width="2.2" stroke-dasharray="5 5" />
 
         <!-- City Pins -->
-        <g class="city-pin" transform="translate(618, 242)">
-          <circle r="6" fill="#3d5a45" />
-          <text x="0" y="20" text-anchor="middle">Mumbai (Priyesh)</text>
+        <g class="city-pin" transform="translate(275, 224)">
+          <circle r="4.5" fill="#2c4433" />
+          <text x="-8" y="16" text-anchor="end">Mumbai (Priyesh)</text>
         </g>
-        <g class="city-pin" transform="translate(668, 198)">
-          <circle r="6" fill="#5a7d63" />
-          <text x="16" y="-10" text-anchor="start">Bihar (Smriti)</text>
+        <g class="city-pin" transform="translate(326, 184)">
+          <circle r="4.5" fill="#5a7d63" />
+          <text x="10" y="-6" text-anchor="start">Bihar (Smriti)</text>
         </g>
-        <g class="city-pin dallas-pin" transform="translate(168, 182)">
-          <circle id="dallas-pulse" r="14" fill="rgba(61, 90, 69, 0.2)" />
-          <circle r="7" fill="#2c4433" />
-          <text x="0" y="24" text-anchor="middle">Dallas, USA ♥</text>
+        <g class="city-pin dallas-pin" transform="translate(114, 204)">
+          <circle id="dallas-pulse" r="12" fill="rgba(61, 90, 69, 0.22)" />
+          <circle r="5.5" fill="#2c4433" />
+          <text x="0" y="20" text-anchor="middle">Dallas ♥</text>
         </g>
 
-        <!-- Cartoon Airplanes -->
-        <g id="plane-priyesh" class="cartoon-plane" transform="translate(618, 242)">
-          <path d="M-12 0 L8 -6 L4 0 L8 6 Z" fill="#2c4433" />
-          <text x="0" y="-12" text-anchor="middle">Priyesh</text>
+        <!-- Realistic Airplane Icons (rotated dynamically along path) -->
+        <g id="plane-priyesh" class="cartoon-plane" transform="translate(275, 224)">
+          <path d="M12 0 L3 -2.2 L-4 -11 L-7 -11 L-3 -2 L-10 -1.5 L-13 -5 L-15 -5 L-13 0 L-15 5 L-13 5 L-10 1.5 L-3 2 L-7 11 L-4 11 L3 2.2 Z" fill="#2c4433" />
+          <text x="0" y="-15" text-anchor="middle">Priyesh</text>
         </g>
-        <g id="plane-smriti" class="cartoon-plane" transform="translate(668, 198)">
-          <path d="M-12 0 L8 -6 L4 0 L8 6 Z" fill="#5a7d63" />
-          <text x="0" y="-12" text-anchor="middle">Smriti</text>
+        <g id="plane-smriti" class="cartoon-plane" transform="translate(326, 184)">
+          <path d="M12 0 L3 -2.2 L-4 -11 L-7 -11 L-3 -2 L-10 -1.5 L-13 -5 L-15 -5 L-13 0 L-15 5 L-13 5 L-10 1.5 L-3 2 L-7 11 L-4 11 L3 2.2 Z" fill="#4f7559" />
+          <text x="0" y="-15" text-anchor="middle">Smriti</text>
         </g>
       </svg>
 
