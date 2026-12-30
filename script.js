@@ -440,10 +440,10 @@ function initAmbientParticles() {
 }
 
 /* ---------------------------------------------------------
-   5. Live Countdown to April 16, 2027 11:00 AM CDT (Dallas)
+   5. Live Countdown to April 16, 2027 10:00 AM CDT (Dallas)
    --------------------------------------------------------- */
 function initCountdown() {
-  const target = new Date("2027-04-16T11:00:00-05:00").getTime();
+  const target = new Date("2027-04-16T10:00:00-05:00").getTime();
   const daysEl = document.getElementById("cd-days");
   const hoursEl = document.getElementById("cd-hours");
   const minsEl = document.getElementById("cd-mins");
@@ -499,7 +499,7 @@ const WEDDING_EVENTS = [
   {
     label: "Yellow Splash (Apr 16)",
     title: "Smriti & Priyesh - The Yellow Splash",
-    start: "20270416T110000",
+    start: "20270416T100000",
     end: "20270416T140000",
     desc: "The Yellow Splash for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
@@ -513,7 +513,7 @@ const WEDDING_EVENTS = [
   {
     label: "The Sacred Seven (Apr 17)",
     title: "Smriti & Priyesh - The Sacred Seven",
-    start: "20270417T110000",
+    start: "20270417T100000",
     end: "20270417T150000",
     desc: "The Sacred Seven for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
@@ -548,14 +548,14 @@ function initCalendarButtons() {
   const location = "The Westin Dallas Stonebriar Golf Resort & Spa, 1549 Legacy Dr, Frisco, TX 75034";
   const weekendTitle = "Smriti & Priyesh Wedding Weekend";
   const weekendDetails =
-    "April 16: The Yellow Splash (11:00 AM) & Dance, Dine & Dazzle (5:00 PM)\n" +
-    "April 17: The Sacred Seven (11:00 AM) & Toast & Afterparty (5:00 PM)";
+    "April 16: The Yellow Splash (10:00 AM) & Dance, Dine & Dazzle (5:00 PM)\n" +
+    "April 17: The Sacred Seven (10:00 AM) & Toast & Afterparty (5:00 PM)";
 
   if (weekendGoogle) {
     weekendGoogle.href =
       `https://calendar.google.com/calendar/render?action=TEMPLATE` +
       `&text=${encodeURIComponent(weekendTitle)}` +
-      `&dates=${toUtcCalString("20270416T110000")}/${toUtcCalString("20270417T233000")}` +
+      `&dates=${toUtcCalString("20270416T100000")}/${toUtcCalString("20270417T233000")}` +
       `&details=${encodeURIComponent(weekendDetails)}` +
       `&location=${encodeURIComponent(location)}`;
   }
@@ -564,7 +564,7 @@ function initCalendarButtons() {
     weekendOutlook.href =
       `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent` +
       `&subject=${encodeURIComponent(weekendTitle)}` +
-      `&startdt=${encodeURIComponent(toIsoWithOffset("20270416T110000"))}` +
+      `&startdt=${encodeURIComponent(toIsoWithOffset("20270416T100000"))}` +
       `&enddt=${encodeURIComponent(toIsoWithOffset("20270417T233000"))}` +
       `&body=${encodeURIComponent(weekendDetails)}` +
       `&location=${encodeURIComponent(location)}`;
