@@ -639,9 +639,11 @@ function initRSVPForm() {
     const guestCount = document.getElementById("guest-count").value;
     const arrivalDate = arrivalInput.value;
     const departureDate = departureInput.value;
-    const checkedEvents = Array.from(
-      form.querySelectorAll('input[name="events"]:checked')
-    ).map((el) => el.value);
+    const accepted = attendance === "Joyfully Accepts";
+    const yellowSplash = accepted && document.getElementById("ev-yellow-splash")?.checked ? "Yes" : "No";
+    const rhythmRevelry = accepted && document.getElementById("ev-rhythm-revelry")?.checked ? "Yes" : "No";
+    const theVows = accepted && document.getElementById("ev-the-vows")?.checked ? "Yes" : "No";
+    const toastAfterparty = accepted && document.getElementById("ev-toast-afterparty")?.checked ? "Yes" : "No";
     const dietary = document.getElementById("dietary").value.trim();
     const message = document.getElementById("message").value.trim();
 
@@ -651,7 +653,7 @@ function initRSVPForm() {
       return;
     }
 
-    if (attendance === "Joyfully Accepts" && (!arrivalDate || !departureDate)) {
+    if (accepted && (!arrivalDate || !departureDate)) {
       errorBox.textContent = "Please select both your arrival day and departure day.";
       errorBox.hidden = false;
       return;
@@ -661,10 +663,13 @@ function initRSVPForm() {
       name,
       email,
       attendance,
-      guestCount: attendance === "Regretfully Declines" ? "0" : guestCount,
-      arrivalDate: attendance === "Regretfully Declines" ? "" : arrivalDate,
-      departureDate: attendance === "Regretfully Declines" ? "" : departureDate,
-      events: attendance === "Regretfully Declines" ? "None" : checkedEvents.join(", "),
+      guestCount: accepted ? guestCount : "0",
+      arrivalDate: accepted ? arrivalDate : "",
+      departureDate: accepted ? departureDate : "",
+      yellowSplash,
+      rhythmRevelry,
+      theVows,
+      toastAfterparty,
       dietary: dietary || "None",
       message: message || ""
     };
