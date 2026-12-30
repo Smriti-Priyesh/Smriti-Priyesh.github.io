@@ -34,6 +34,11 @@ function doPost(e) {
   ]);
 
   return ContentService
-    .createTextOutput(JSON.stringify({ status: "success" }))
+    .createTextOutput(JSON.stringify({
+      status: "success",
+      spreadsheet: ss.getName(),
+      sheet: sheet.getName(),
+      row: sheet.getLastRow()
+    }))
     .setMimeType(ContentService.MimeType.JSON);
 }

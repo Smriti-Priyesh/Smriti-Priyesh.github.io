@@ -4,7 +4,7 @@
    to connect the RSVP form to Google Sheets.
    Leave empty ("") for local preview mode.
    ========================================================= */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3pb-fu_wfIv-1fkgn8XVItVrtDTigJDKzH8XBxK8kshzbMYmd5Dtkb3zZWJZpU4B4GA/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3i1ij1Tk4lyhecszltl36vpGXwK4iJER2EHARNro4ZrhFCz5OOuyFqsIYJZqdXD2UDw/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeSwitcher();
