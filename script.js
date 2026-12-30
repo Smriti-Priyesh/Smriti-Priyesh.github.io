@@ -320,17 +320,9 @@ function initCardTilt() {
 
 function initBlessingCounter() {
   const btn = document.getElementById("send-blessing-btn");
-  const countEl = document.getElementById("blessing-count");
-  if (!btn || !countEl) return;
+  if (!btn) return;
 
-  let count = Number(localStorage.getItem("wedding-cheers") || 16);
-  countEl.textContent = String(count);
-
-  btn.addEventListener("click", (e) => {
-    count += 1;
-    countEl.textContent = String(count);
-    localStorage.setItem("wedding-cheers", String(count));
-
+  btn.addEventListener("click", () => {
     if (typeof gsap !== "undefined") {
       gsap.fromTo(btn, { scale: 0.94 }, { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" });
     }
