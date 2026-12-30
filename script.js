@@ -11,6 +11,10 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initHeroEntrance();
   initScrollAnimations();
+  initScrollProgress();
+  initClickRipples();
+  initCardTilt();
+  initBlessingCounter();
   initAmbientParticles();
   initCountdown();
   initDayFilter();
@@ -145,11 +149,106 @@ function initScrollAnimations() {
       start: "top 84%",
       once: true
     },
-    y: 24,
+    y: 36,
+    rotationX: 8,
     opacity: 0,
-    duration: 0.65,
-    stagger: 0.12,
-    ease: "power2.out"
+    duration: 0.75,
+    stagger: 0.14,
+    ease: "power3.out"
+  });
+
+  gsap.from(".dress-swatches span", {
+    scrollTrigger: {
+      trigger: ".dress-grid",
+      start: "top 85%",
+      once: true
+    },
+    scale: 0,
+    duration: 0.55,
+    stagger: 0.08,
+    ease: "back.out(1.7)"
+  });
+
+  gsap.to(".venue-crest", {
+    y: -6,
+    duration: 2.6,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut"
+  });
+}
+
+/* ---------------------------------------------------------
+   3b. Interactive Scroll Progress, Click Ripples, 3D Tilt & Cheers
+   --------------------------------------------------------- */
+function initScrollProgress() {
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
+  window.addEventListener("scroll", () => {
+    const doc = document.documentElement;
+    const scrolled = doc.scrollTop;
+    const max = doc.scrollHeight - doc.clientHeight;
+    bar.style.width = max > 0 ? `${(scrolled / max) * 100}%` : "0%";
+  }, { passive: true });
+}
+
+function initClickRipples() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointerdown", (e) => {
+    const ring = document.createElement("span");
+    ring.className = "click-ripple";
+    ring.style.left = `${e.clientX}px`;
+    ring.style.top = `${e.clientY}px`;
+    document.body.appendChild(ring);
+    ring.addEventListener("animationend", () => ring.remove());
+  });
+}
+
+function initCardTilt() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.querySelectorAll(".tilt-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+function initBlessingCounter() {
+  const btn = document.getElementById("send-blessing-btn");
+  const countEl = document.getElementById("blessing-count");
+  if (!btn || !countEl) return;
+
+  let count = Number(localStorage.getItem("wedding-cheers") || 16);
+  countEl.textContent = String(count);
+
+  btn.addEventListener("click", (e) => {
+    count += 1;
+    countEl.textContent = String(count);
+    localStorage.setItem("wedding-cheers", String(count));
+
+    if (typeof gsap !== "undefined") {
+      gsap.fromTo(btn, { scale: 0.94 }, { scale: 1, duration: 0.4, ease: "elastic.out(1, 0.5)" });
+    }
+    if (typeof confetti === "function") {
+      const rect = btn.getBoundingClientRect();
+      confetti({
+        particleCount: 30,
+        spread: 55,
+        origin: {
+          x: (rect.left + rect.width / 2) / window.innerWidth,
+          y: (rect.top + rect.height / 2) / window.innerHeight
+        },
+        colors: ["#3D5A45", "#5A7D63", "#9BB5A2", "#FAF6EE"]
+      });
+    }
   });
 }
 
@@ -265,32 +364,32 @@ function initDayFilter() {
    --------------------------------------------------------- */
 const WEDDING_EVENTS = [
   {
-    label: "Haldi (Apr 16)",
-    title: "Smriti & Priyesh - Haldi Ceremony",
+    label: "Yellow Splash (Apr 16)",
+    title: "Smriti & Priyesh - The Yellow Splash",
     start: "20270416T110000",
     end: "20270416T140000",
-    desc: "Haldi Ceremony for Smriti & Priyesh at The Westin Dallas Stonebriar."
+    desc: "The Yellow Splash for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
   {
-    label: "Sangeet (Apr 16)",
-    title: "Smriti & Priyesh - Sangeet Night",
+    label: "Rhythm & Revelry (Apr 16)",
+    title: "Smriti & Priyesh - Rhythm & Revelry",
     start: "20270416T170000",
     end: "20270416T223000",
-    desc: "Sangeet Night for Smriti & Priyesh at The Westin Dallas Stonebriar."
+    desc: "Rhythm & Revelry for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
   {
-    label: "Wedding (Apr 17)",
-    title: "Smriti & Priyesh - Wedding Ceremony",
+    label: "The Vows (Apr 17)",
+    title: "Smriti & Priyesh - The Vows",
     start: "20270417T110000",
     end: "20270417T150000",
-    desc: "Wedding & Baraat for Smriti & Priyesh at The Westin Dallas Stonebriar."
+    desc: "The Vows for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
   {
-    label: "Reception (Apr 17)",
-    title: "Smriti & Priyesh - Grand Reception",
+    label: "Toast & Afterparty (Apr 17)",
+    title: "Smriti & Priyesh - Toast & Afterparty",
     start: "20270417T170000",
     end: "20270417T233000",
-    desc: "Grand Reception for Smriti & Priyesh at The Westin Dallas Stonebriar."
+    desc: "Toast & Afterparty for Smriti & Priyesh at The Westin Dallas Stonebriar."
   }
 ];
 

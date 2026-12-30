@@ -23,6 +23,9 @@
   <!-- Ambient Waterfall Animation -->
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
   <!-- Water-Ripple Intro Reveal -->
   <div id="ripple-intro" class="ripple-intro" aria-hidden="true">
     <span class="ripple-ring r1"></span>
@@ -128,6 +131,12 @@
               <span class="highlight-value">Dallas, Texas</span>
             </div>
           </div>
+
+          <div class="blessing-bar">
+            <button type="button" id="send-blessing-btn" class="btn btn-outline blessing-btn">
+              ✨ Tap to Send Cheers (<span id="blessing-count">16</span>)
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -150,54 +159,54 @@
         </div>
 
         <div class="events-grid">
-          <!-- Event 1: Haldi -->
-          <article class="event-card reveal-card" data-day="day1">
+          <!-- Event 1 -->
+          <article class="event-card tilt-card reveal-card" data-day="day1">
             <div class="event-badge">Day 1 • Friday</div>
             <div class="event-icon" aria-hidden="true">✦</div>
-            <h3 class="event-name">Haldi Ceremony</h3>
+            <h3 class="event-name">The Yellow Splash</h3>
             <p class="event-datetime">Apr 16, 2027 • 11:00 AM</p>
             <p class="event-location">Westin • Courtyard</p>
             <p class="event-desc">
-              Turmeric blessings, marigold blooms, dhol beats, and joyful splashes of color.
+              Sun-kissed morning vibes, turmeric blessings, dhol beats, and joyful splashes of color.
             </p>
             <div class="event-meta-row">
               <span class="attire-tag">Attire: Yellow</span>
             </div>
           </article>
 
-          <!-- Event 2: Sangeet -->
-          <article class="event-card reveal-card" data-day="day1">
+          <!-- Event 2 -->
+          <article class="event-card tilt-card reveal-card" data-day="day1">
             <div class="event-badge">Day 1 • Friday</div>
             <div class="event-icon" aria-hidden="true">♫</div>
-            <h3 class="event-name">Sangeet Night</h3>
+            <h3 class="event-name">Rhythm &amp; Revelry</h3>
             <p class="event-datetime">Apr 16, 2027 • 5:00 PM</p>
             <p class="event-location">Westin • Grand Ballroom</p>
             <p class="event-desc">
-              An evening of family dances, live music, cocktails, and celebration under the lights.
+              An electric night of family performances, live DJ, cocktails, and non-stop dancing.
             </p>
           </article>
 
-          <!-- Event 3: Wedding -->
-          <article class="event-card reveal-card" data-day="day2">
+          <!-- Event 3 -->
+          <article class="event-card tilt-card reveal-card" data-day="day2">
             <div class="event-badge">Day 2 • Saturday</div>
             <div class="event-icon" aria-hidden="true">ॐ</div>
-            <h3 class="event-name">The Wedding</h3>
+            <h3 class="event-name">The Vows</h3>
             <p class="event-datetime">Apr 17, 2027 • 11:00 AM</p>
             <p class="event-location">Westin • Mandap Lawn</p>
             <p class="event-desc">
-              Festive Baraat procession followed by the sacred Varmala, Pheras, and blessings.
+              A joyful procession followed by sacred vows, garlands, and timeless blessings.
             </p>
           </article>
 
-          <!-- Event 4: Reception -->
-          <article class="event-card reveal-card" data-day="day2">
+          <!-- Event 4 -->
+          <article class="event-card tilt-card reveal-card" data-day="day2">
             <div class="event-badge">Day 2 • Saturday</div>
             <div class="event-icon" aria-hidden="true">🥂</div>
-            <h3 class="event-name">Grand Reception</h3>
+            <h3 class="event-name">Toast &amp; Afterparty</h3>
             <p class="event-datetime">Apr 17, 2027 • 5:00 PM</p>
             <p class="event-location">Westin • Grand Ballroom</p>
             <p class="event-desc">
-              Cocktail hour, heartfelt toasts, a royal dinner, and dancing into the night.
+              Cocktail hour, heartfelt toasts, dinner, and celebrating into the night.
             </p>
             <div class="event-meta-row">
               <span class="attire-tag">Attire: Formals</span>
@@ -218,24 +227,24 @@
         </div>
 
         <div class="dress-grid">
-          <article class="dress-card reveal-up">
+          <article class="dress-card tilt-card reveal-up">
             <div class="dress-swatches" aria-hidden="true">
               <span style="background:#F2C14E"></span>
               <span style="background:#E89830"></span>
               <span style="background:#FAF3E0"></span>
             </div>
-            <h3>Haldi • Apr 16 (11 AM)</h3>
+            <h3>The Yellow Splash • Apr 16 (11 AM)</h3>
             <p class="dress-style">Yellow</p>
             <p class="dress-note">Bright yellows, mustard, or ivory kurtas, sarees, or breezy daytime attire you don't mind getting a little turmeric on!</p>
           </article>
 
-          <article class="dress-card reveal-up">
+          <article class="dress-card tilt-card reveal-up">
             <div class="dress-swatches" aria-hidden="true">
               <span style="background:#1C2833"></span>
               <span style="background:#3D5A45"></span>
               <span style="background:#D6C6B2"></span>
             </div>
-            <h3>Reception • Apr 17 (5 PM)</h3>
+            <h3>Toast &amp; Afterparty • Apr 17 (5 PM)</h3>
             <p class="dress-style">Formals</p>
             <p class="dress-note">Tuxedos, evening gowns, or formal Indian evening wear for dinner and celebrations.</p>
           </article>
@@ -348,7 +357,7 @@
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p>Yes! The Haldi, Sangeet, Wedding, and Reception all take place at The Westin Dallas Stonebriar Golf Resort &amp; Spa so you won't need to commute between venues.</p>
+              <p>Yes! The Yellow Splash, Rhythm &amp; Revelry, The Vows, and Toast &amp; Afterparty all take place at The Westin Dallas Stonebriar Golf Resort &amp; Spa so you won't need to commute between venues.</p>
             </div>
           </div>
 
@@ -460,7 +469,7 @@
 
             <div class="form-group">
               <label for="message">Blessings or Song Requests</label>
-              <textarea id="message" name="message" rows="3" placeholder="Share a wish for Smriti &amp; Priyesh or a song for the Sangeet..."></textarea>
+              <textarea id="message" name="message" rows="3" placeholder="Share a wish for Smriti &amp; Priyesh or a song for Rhythm &amp; Revelry..."></textarea>
             </div>
 
             <p id="form-error" class="form-error" role="alert" hidden></p>

@@ -1079,6 +1079,55 @@ body.curtain-locked {
 }
 
 /* =========================================================
+   Scroll Progress, Click Ripples, Tilt & Cheers
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-primary), var(--gold-bright));
+  z-index: 100;
+  pointer-events: none;
+}
+
+.click-ripple {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-primary);
+  pointer-events: none;
+  z-index: 95;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: clickRippleExpand 0.75s ease-out forwards;
+}
+
+@keyframes clickRippleExpand {
+  to {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.blessing-bar {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.blessing-btn {
+  font-size: 0.85rem;
+  gap: 0.35rem;
+}
+
+/* =========================================================
    Dress Codes, Photos & FAQ Sections
    ========================================================= */
 .dress-grid {
