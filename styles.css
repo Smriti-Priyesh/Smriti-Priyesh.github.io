@@ -412,19 +412,44 @@ body.curtain-locked {
   backdrop-filter: blur(8px);
 }
 
-.corner-ornament {
+.floral-corner {
   position: absolute;
-  width: 28px;
-  height: 28px;
-  border-color: var(--gold-primary);
-  border-style: solid;
+  width: clamp(68px, 11vw, 96px);
+  height: clamp(68px, 11vw, 96px);
+  color: var(--gold-primary);
+  opacity: 0.78;
   pointer-events: none;
 }
 
-.top-left { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
-.top-right { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
-.bottom-left { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
-.bottom-right { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+.floral-corner.top-left { top: 8px; left: 8px; }
+.floral-corner.top-right { top: 8px; right: 8px; transform: scaleX(-1); }
+.floral-corner.bottom-left { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.floral-corner.bottom-right { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+.border-water {
+  position: absolute;
+  top: 70px;
+  bottom: 70px;
+  width: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(61, 130, 128, 0.55) 45%,
+    rgba(61, 90, 69, 0.25) 75%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: borderWaterFlow 3.4s linear infinite;
+}
+
+.water-left { left: 12px; }
+.water-right { right: 12px; animation-delay: 1.7s; }
+
+@keyframes borderWaterFlow {
+  0% { background-position: 0% -100%; }
+  100% { background-position: 0% 200%; }
+}
 
 .hero-kicker {
   font-family: var(--font-display);
