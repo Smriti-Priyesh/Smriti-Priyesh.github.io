@@ -1324,11 +1324,17 @@ body.curtain-locked {
 }
 
 .photos-portrait-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 260px));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  max-width: 840px;
+  margin: 0 auto 1.25rem;
+}
+
+.photos-portrait-grid .photo-card {
+  flex: 0 1 260px;
+  width: 100%;
 }
 
 .photos-landscape-grid {
