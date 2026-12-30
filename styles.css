@@ -148,6 +148,79 @@ body.curtain-locked {
 }
 
 /* =========================================================
+   Cartoon Flight Map Intro
+   ========================================================= */
+.flight-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon-royal) 100%);
+}
+
+.flight-card {
+  width: min(94vw, 760px);
+  background: rgba(255, 253, 249, 0.96);
+  border: 1.5px solid var(--gold-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+  box-shadow: var(--shadow-royal);
+}
+
+.flight-kicker {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.25rem;
+}
+
+.flight-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+  color: var(--ivory);
+  margin-bottom: 0.85rem;
+}
+
+.flight-map-svg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #eaf3f0 0%, #f7f4ec 100%);
+  border: 1px solid var(--gold-soft);
+}
+
+.city-pin text,
+.cartoon-plane text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ivory);
+}
+
+.flight-status {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--gold-bright);
+}
+
+.skip-intro-btn {
+  margin-top: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--ivory-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =========================================================
    Water-Ripple Intro Reveal
    ========================================================= */
 .ripple-intro {

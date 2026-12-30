@@ -64,56 +64,125 @@ function initMobileNav() {
 }
 
 /* ---------------------------------------------------------
-   2. Water-Ripple Intro Reveal & Smooth Hero Entrance
+   2. Cartoon Flight Map Intro -> Water-Ripple Reveal -> Hero
    --------------------------------------------------------- */
 function initHeroEntrance() {
+  const flightOverlay = document.getElementById("flight-intro");
   const rippleOverlay = document.getElementById("ripple-intro");
+  const skipBtn = document.getElementById("skip-flight-btn");
+  const statusEl = document.getElementById("flight-status");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (typeof gsap === "undefined" || reducedMotion) {
+    if (flightOverlay) flightOverlay.style.display = "none";
     if (rippleOverlay) rippleOverlay.style.display = "none";
     return;
   }
 
-  const tl = gsap.timeline({
-    onComplete: () => {
-      if (rippleOverlay) rippleOverlay.style.display = "none";
-    }
-  });
-
-  if (rippleOverlay) {
-    tl.fromTo(
-      ".ripple-ring",
-      { scale: 0.4, opacity: 0.75 },
-      {
-        scale: 14,
-        opacity: 0,
-        duration: 1.25,
-        stagger: 0.16,
-        ease: "power2.out"
+  const startRippleAndHero = () => {
+    const rtl = gsap.timeline({
+      onComplete: () => {
+        if (rippleOverlay) rippleOverlay.style.display = "none";
       }
-    ).to(
-      rippleOverlay,
+    });
+
+    if (rippleOverlay) {
+      rtl.fromTo(
+        ".ripple-ring",
+        { scale: 0.4, opacity: 0.75 },
+        {
+          scale: 14,
+          opacity: 0,
+          duration: 1.15,
+          stagger: 0.14,
+          ease: "power2.out"
+        }
+      ).to(
+        rippleOverlay,
+        { opacity: 0, duration: 0.55, ease: "power2.out" },
+        "-=0.75"
+      );
+    }
+
+    rtl.from(
+      ".hero-anim",
       {
+        y: 22,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.7,
+        stagger: 0.09,
         ease: "power2.out"
       },
-      "-=0.85"
+      "-=0.45"
     );
+  };
+
+  if (!flightOverlay) {
+    startRippleAndHero();
+    return;
   }
 
-  tl.from(
-    ".hero-anim",
-    {
-      y: 22,
+  let finished = false;
+  const finishFlight = () => {
+    if (finished) return;
+    finished = true;
+    gsap.to(flightOverlay, {
       opacity: 0,
-      duration: 0.75,
-      stagger: 0.1,
+      duration: 0.55,
+      ease: "power2.out",
+      onComplete: () => {
+        flightOverlay.style.display = "none";
+        startRippleAndHero();
+      }
+    });
+  };
+
+  skipBtn?.addEventListener("click", finishFlight);
+
+  // Animate both planes along quadratic Bezier curves to Dallas (168, 182)
+  const priyeshProgress = { t: 0 };
+  const smritiProgress = { t: 0 };
+  const planeP = document.getElementById("plane-priyesh");
+  const planeS = document.getElementById("plane-smriti");
+
+  const quadPoint = (p0, p1, p2, t) => {
+    const u = 1 - t;
+    const x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
+    const y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y;
+    return { x, y };
+  };
+
+  const tl = gsap.timeline({ onComplete: finishFlight });
+
+  tl.to(priyeshProgress, {
+    t: 1,
+    duration: 2.5,
+    ease: "power1.inOut",
+    onUpdate: () => {
+      const pt = quadPoint({ x: 618, y: 242 }, { x: 395, y: 62 }, { x: 168, y: 182 }, priyeshProgress.t);
+      planeP?.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    }
+  }, 0.25)
+    .to(smritiProgress, {
+      t: 1,
+      duration: 2.5,
+      ease: "power1.inOut",
+      onUpdate: () => {
+        const pt = quadPoint({ x: 668, y: 198 }, { x: 425, y: 24 }, { x: 168, y: 182 }, smritiProgress.t);
+        planeS?.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+      }
+    }, 0.25)
+    .call(() => {
+      if (statusEl) statusEl.textContent = "Landed in Dallas! ♥";
+    })
+    .to("#dallas-pulse", {
+      scale: 2.1,
+      opacity: 0,
+      transformOrigin: "center",
+      duration: 0.7,
       ease: "power2.out"
-    },
-    "-=0.55"
-  );
+    })
+    .to({}, { duration: 0.45 });
 }
 
 /* ---------------------------------------------------------
