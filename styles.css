@@ -115,14 +115,19 @@ body {
   font-family: var(--font-sans);
   color: var(--ivory);
   background:
-    radial-gradient(circle at 20% 15%, var(--glow-a), transparent 45%),
-    radial-gradient(circle at 80% 80%, var(--glow-b), transparent 50%),
-    linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon-royal) 50%, var(--maroon-deep) 100%);
+    linear-gradient(160deg, rgba(245, 242, 250, 0.72) 0%, rgba(234, 227, 245, 0.65) 55%, rgba(245, 242, 250, 0.76) 100%),
+    url("Photos/invite-bg.jpeg") center bottom / cover no-repeat fixed;
   min-height: 100svh;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   transition: background 0.4s ease, color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 body.curtain-locked {

@@ -7,6 +7,7 @@
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3i1ij1Tk4lyhecszltl36vpGXwK4iJER2EHARNro4ZrhFCz5OOuyFqsIYJZqdXD2UDw/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
+  initPhotoVisibility();
   initMobileNav();
   initHeroEntrance();
   initScrollAnimations();
@@ -23,6 +24,22 @@ document.addEventListener("DOMContentLoaded", () => {
   initFAQ();
   initRSVPForm();
 });
+
+/* ---------------------------------------------------------
+   0. Photo Version Toggle (?photos=off or ?photos=no)
+   --------------------------------------------------------- */
+function initPhotoVisibility() {
+  const params = new URLSearchParams(window.location.search);
+  const photosParam = (params.get("photos") || "").toLowerCase();
+  if (photosParam === "off" || photosParam === "no" || photosParam === "false") {
+    const photosSection = document.getElementById("photos");
+    if (photosSection) photosSection.style.display = "none";
+    document.querySelectorAll('a[href="#photos"]').forEach((link) => {
+      const li = link.closest("li");
+      if (li) li.style.display = "none";
+    });
+  }
+}
 
 /* ---------------------------------------------------------
    1. Mobile Navigation Toggle
