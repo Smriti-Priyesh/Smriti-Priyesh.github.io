@@ -286,15 +286,16 @@
       </div>
     </div>
 
-    <!-- Add All Events to Calendar Modal (iPhone, Outlook, Google) -->
-    <div id="calendar-modal" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Add All Events to Calendar">
+    <!-- Add Events to Calendar Modal (Direct Google & Outlook Links) -->
+    <div id="calendar-modal" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Add Events to Calendar">
       <div class="calendar-modal-card">
         <button type="button" id="calendar-modal-close" class="calendar-modal-close" aria-label="Close calendar options">&times;</button>
         <p class="section-kicker">Save the Dates</p>
-        <h3 class="calendar-modal-title">Add All 4 Events</h3>
+        <h3 class="calendar-modal-title">Add to Your Calendar</h3>
         <div class="calendar-modal-actions">
-          <button id="cal-all-ics-btn" type="button" class="btn btn-gold btn-full">iPhone / Outlook / Calendar (.ics)</button>
-          <p class="cal-google-label">Or add individually to Google Calendar:</p>
+          <a id="cal-weekend-google" class="btn btn-gold btn-full" target="_blank" rel="noopener noreferrer">Google Calendar (Full Weekend)</a>
+          <a id="cal-weekend-outlook" class="btn btn-outline btn-full" target="_blank" rel="noopener noreferrer">Outlook Calendar (Full Weekend)</a>
+          <p class="cal-google-label">Or add individual events to Google Calendar:</p>
           <div id="cal-google-links" class="cal-google-links"></div>
         </div>
       </div>

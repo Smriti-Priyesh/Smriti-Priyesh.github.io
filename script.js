@@ -393,21 +393,49 @@ const WEDDING_EVENTS = [
   }
 ];
 
-function toUtcIcsString(localIso) {
+function toUtcCalString(localIso) {
   // Dallas in April is CDT (UTC-5)
   const dt = new Date(`${localIso.slice(0, 4)}-${localIso.slice(4, 6)}-${localIso.slice(6, 8)}T${localIso.slice(9, 11)}:${localIso.slice(11, 13)}:00-05:00`);
   return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
 
+function toIsoWithOffset(localIso) {
+  return `${localIso.slice(0, 4)}-${localIso.slice(4, 6)}-${localIso.slice(6, 8)}T${localIso.slice(9, 11)}:${localIso.slice(11, 13)}:00-05:00`;
+}
+
 function initCalendarButtons() {
   const modal = document.getElementById("calendar-modal");
   const openBtn = document.getElementById("rsvp-calendar-btn");
-  const allIcsBtn = document.getElementById("cal-all-ics-btn");
+  const weekendGoogle = document.getElementById("cal-weekend-google");
+  const weekendOutlook = document.getElementById("cal-weekend-outlook");
   const googleLinksWrap = document.getElementById("cal-google-links");
   const closeBtn = document.getElementById("calendar-modal-close");
   if (!modal) return;
 
   const location = "The Westin Dallas Stonebriar Golf Resort & Spa, 1549 Legacy Dr, Frisco, TX 75034";
+  const weekendTitle = "Smriti & Priyesh Wedding Weekend";
+  const weekendDetails =
+    "April 16: The Yellow Splash (11:00 AM) & Rhythm & Revelry (5:00 PM)\n" +
+    "April 17: The Vows (11:00 AM) & Toast & Afterparty (5:00 PM)";
+
+  if (weekendGoogle) {
+    weekendGoogle.href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(weekendTitle)}` +
+      `&dates=${toUtcCalString("20270416T110000")}/${toUtcCalString("20270417T233000")}` +
+      `&details=${encodeURIComponent(weekendDetails)}` +
+      `&location=${encodeURIComponent(location)}`;
+  }
+
+  if (weekendOutlook) {
+    weekendOutlook.href =
+      `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent` +
+      `&subject=${encodeURIComponent(weekendTitle)}` +
+      `&startdt=${encodeURIComponent(toIsoWithOffset("20270416T110000"))}` +
+      `&enddt=${encodeURIComponent(toIsoWithOffset("20270417T233000"))}` +
+      `&body=${encodeURIComponent(weekendDetails)}` +
+      `&location=${encodeURIComponent(location)}`;
+  }
 
   if (googleLinksWrap) {
     googleLinksWrap.innerHTML = "";
@@ -420,7 +448,7 @@ function initCalendarButtons() {
       a.href =
         `https://calendar.google.com/calendar/render?action=TEMPLATE` +
         `&text=${encodeURIComponent(ev.title)}` +
-        `&dates=${toUtcIcsString(ev.start)}/${toUtcIcsString(ev.end)}` +
+        `&dates=${toUtcCalString(ev.start)}/${toUtcCalString(ev.end)}` +
         `&details=${encodeURIComponent(ev.desc)}` +
         `&location=${encodeURIComponent(location)}`;
       googleLinksWrap.appendChild(a);
@@ -429,39 +457,6 @@ function initCalendarButtons() {
 
   openBtn?.addEventListener("click", () => {
     modal.hidden = false;
-  });
-
-  allIcsBtn?.addEventListener("click", () => {
-    const dtstamp = toUtcIcsString("20270416T110000");
-    const vevents = WEDDING_EVENTS.map((ev, idx) => [
-      "BEGIN:VEVENT",
-      `UID:${Date.now()}-${idx}@smritiandpriyesh`,
-      `DTSTAMP:${dtstamp}`,
-      `DTSTART:${toUtcIcsString(ev.start)}`,
-      `DTEND:${toUtcIcsString(ev.end)}`,
-      `SUMMARY:${ev.title}`,
-      `DESCRIPTION:${ev.desc}`,
-      `LOCATION:${location}`,
-      "END:VEVENT"
-    ].join("\r\n")).join("\r\n");
-
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Smriti and Priyesh Wedding//EN",
-      vevents,
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "smriti-and-priyesh-wedding-events.ics";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
   });
 
   const close = () => {
