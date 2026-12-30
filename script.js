@@ -26,12 +26,20 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ---------------------------------------------------------
-   0. Photo Version Toggle (?photos=off or ?photos=no)
+   0. Photo Version Toggle (/v2/ or ?v2 or ?photos=off)
    --------------------------------------------------------- */
 function initPhotoVisibility() {
   const params = new URLSearchParams(window.location.search);
   const photosParam = (params.get("photos") || "").toLowerCase();
-  if (photosParam === "off" || photosParam === "no" || photosParam === "false") {
+  const isV2 =
+    Boolean(window.HIDE_PHOTOS) ||
+    params.has("v2") ||
+    window.location.pathname.includes("/v2") ||
+    photosParam === "off" ||
+    photosParam === "no" ||
+    photosParam === "false";
+
+  if (isV2) {
     const photosSection = document.getElementById("photos");
     if (photosSection) photosSection.style.display = "none";
     document.querySelectorAll('a[href="#photos"]').forEach((link) => {
