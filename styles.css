@@ -148,134 +148,152 @@ body.curtain-locked {
 }
 
 /* =========================================================
-   Cartoon Flight Map Intro
+   3D Gatefold Card Opening with S&P Monogram Seal
    ========================================================= */
-.flight-intro {
+.card-intro {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 1.25rem;
-  background: linear-gradient(160deg, var(--maroon-deep) 0%, var(--maroon-royal) 100%);
+  perspective: 1400px;
+  overflow: hidden;
 }
 
-.flight-card {
-  width: min(95vw, 820px);
-  background: rgba(255, 253, 249, 0.96);
-  border: 1.5px solid var(--gold-soft);
-  border-radius: var(--radius-lg);
-  padding: clamp(1rem, 2.5vw, 1.75rem);
+.card-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at center, rgba(255, 253, 249, 0.7) 0%, rgba(236, 242, 235, 0.95) 100%),
+    linear-gradient(180deg, var(--curtain-b) 0%, var(--curtain-a) 55%, var(--curtain-c) 100%);
+  box-shadow: inset 0 0 60px rgba(44, 68, 51, 0.14);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.card-door-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 1.5px solid rgba(61, 90, 69, 0.35);
+}
+
+.card-door-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 1.5px solid rgba(61, 90, 69, 0.35);
+}
+
+.card-door-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(61, 90, 69, 0.25);
+  pointer-events: none;
+}
+
+.monogram-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  box-shadow: var(--shadow-royal);
+  padding: 1.5rem;
 }
 
-.flight-kicker {
+.monogram-kicker {
   font-family: var(--font-display);
-  font-size: 0.74rem;
-  letter-spacing: 0.22em;
+  font-size: 0.76rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--gold-primary);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
 }
 
-.flight-title {
+.monogram-names {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 3.5vw, 2.1rem);
-  color: var(--ivory);
-  margin-bottom: 0.85rem;
-}
-
-.flight-map-svg {
-  width: min(86vw, 520px);
-  max-height: 62svh;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  filter: drop-shadow(0 12px 26px rgba(44, 68, 51, 0.16));
-}
-
-.globe-sphere {
-  fill: url(#globe-ocean);
-  stroke: rgba(61, 90, 69, 0.45);
-  stroke-width: 1.8;
-}
-
-.globe-graticule {
-  fill: none;
-  stroke: rgba(61, 90, 69, 0.12);
-  stroke-width: 0.7;
-}
-
-.globe-country {
-  fill: rgba(61, 90, 69, 0.28);
-  stroke: #2c4433;
-  stroke-width: 1.1;
-}
-
-.globe-trail {
-  fill: none;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 5 5;
-}
-
-.globe-label {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  fill: #1e2b22;
-  paint-order: stroke;
-  stroke: rgba(255, 253, 249, 0.92);
-  stroke-width: 3px;
-}
-
-.city-pin text,
-.cartoon-plane text {
-  font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 600;
-  fill: var(--ivory);
+  color: var(--ivory);
+  margin-bottom: 1.6rem;
 }
 
-.flight-status {
-  margin-top: 0.85rem;
+.monogram-seal-btn {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.28s ease;
+}
+
+.monogram-seal-btn:hover,
+.monogram-seal-btn:focus-visible {
+  transform: scale(1.07);
+  outline: none;
+}
+
+.monogram-wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--gold-primary);
+  animation: spinSlow 24s linear infinite;
+}
+
+.monogram-wax {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #6c8e74 0%, #3d5a45 55%, #233729 100%);
+  border: 2px solid rgba(250, 246, 238, 0.55);
+  box-shadow:
+    0 14px 32px rgba(30, 43, 34, 0.32),
+    inset 0 2px 6px rgba(255, 255, 255, 0.35),
+    inset 0 -5px 12px rgba(18, 30, 21, 0.45);
+  display: grid;
+  place-items: center;
+}
+
+.monogram-letters {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #faf6ee;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.monogram-amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: 1.45rem;
+  margin: 0 2px;
+  opacity: 0.9;
+}
+
+.monogram-prompt {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--gold-bright);
 }
 
 .skip-intro-btn {
-  margin-top: 0.5rem;
+  margin-top: 0.7rem;
   background: none;
   border: none;
   color: var(--ivory-muted);
   font-size: 0.8rem;
   text-decoration: underline;
   cursor: pointer;
-}
-
-/* =========================================================
-   Water-Ripple Intro Reveal
-   ========================================================= */
-.ripple-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at center, var(--maroon-royal) 0%, var(--maroon-deep) 100%);
-}
-
-.ripple-ring {
-  position: absolute;
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  border: 2px solid var(--gold-primary);
-  opacity: 0;
 }
 
 /* =========================================================

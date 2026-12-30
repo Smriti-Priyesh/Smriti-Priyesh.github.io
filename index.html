@@ -27,24 +27,32 @@
   <!-- Scroll Progress Bar -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Cartoon Flight Map Intro (Mumbai & Bihar -> Dallas) -->
-  <div id="flight-intro" class="flight-intro" role="dialog" aria-label="Priyesh and Smriti Flight to Dallas">
-    <div class="flight-card">
-      <p class="flight-kicker">Two Journeys, One Destination</p>
-      <h2 class="flight-title">Mumbai &amp; Bihar → Dallas, USA</h2>
-
-      <svg id="flight-map" class="flight-map-svg" viewBox="0 0 420 420" aria-hidden="true"></svg>
-
-      <p id="flight-status" class="flight-status">Taking off for Dallas...</p>
-      <button id="skip-flight-btn" class="skip-intro-btn" type="button">Skip Intro</button>
+  <!-- 3D Gatefold Card Opening with S&P Monogram Seal -->
+  <div id="card-intro" class="card-intro" role="dialog" aria-label="Open Smriti and Priyesh Wedding Invitation">
+    <div class="card-door card-door-left">
+      <div class="card-door-frame"></div>
     </div>
-  </div>
+    <div class="card-door card-door-right">
+      <div class="card-door-frame"></div>
+    </div>
 
-  <!-- Water-Ripple Intro Reveal -->
-  <div id="ripple-intro" class="ripple-intro" aria-hidden="true">
-    <span class="ripple-ring r1"></span>
-    <span class="ripple-ring r2"></span>
-    <span class="ripple-ring r3"></span>
+    <div class="monogram-center">
+      <p class="monogram-kicker">You Are Cordially Invited</p>
+      <p class="monogram-names">Smriti &amp; Priyesh</p>
+
+      <button id="open-monogram-btn" class="monogram-seal-btn" type="button" aria-label="Tap S and P monogram seal to open invitation">
+        <svg class="monogram-wreath" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="82" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
+          <circle cx="90" cy="90" r="74" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+        <span class="monogram-wax">
+          <span class="monogram-letters">S<span class="monogram-amp">&amp;</span>P</span>
+        </span>
+      </button>
+
+      <p class="monogram-prompt">Tap the Monogram Seal to Open</p>
+      <button id="skip-card-btn" class="skip-intro-btn" type="button">Skip</button>
+    </div>
   </div>
 
   <!-- Sticky Navigation -->
@@ -663,9 +671,7 @@
     <p class="footer-meta">April 16–17, 2027 • The Westin Stonebriar • Dallas, Texas</p>
   </footer>
 
-  <!-- D3, TopoJSON, GSAP & Canvas Confetti CDNs -->
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <!-- GSAP & Canvas Confetti CDNs -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
