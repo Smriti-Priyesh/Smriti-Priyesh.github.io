@@ -148,7 +148,7 @@ body.curtain-locked {
 }
 
 /* =========================================================
-   Luxury 3D Envelope Opening with S&P Monogram Seal
+   Subtle 3D Gatefold Card Opening with S&P Monogram Seal
    ========================================================= */
 .card-intro {
   position: fixed;
@@ -156,74 +156,51 @@ body.curtain-locked {
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
-  background: radial-gradient(circle at center, #fbf8f1 0%, #efe8d8 100%);
   perspective: 1400px;
   overflow: hidden;
 }
 
-.envelope-stage {
-  position: relative;
-  width: min(92vw, 560px);
-  aspect-ratio: 1.42 / 1;
-  display: grid;
-  place-items: center;
+.card-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(180deg, #f8f5ec 0%, #f4efe4 55%, #ede6d8 100%);
+  box-shadow: inset 0 0 50px rgba(44, 68, 51, 0.06);
+  backface-visibility: hidden;
   transform-style: preserve-3d;
 }
 
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-  background: linear-gradient(160deg, #ede5d4 0%, #e1d6bf 100%);
-  border: 1.5px solid rgba(184, 150, 76, 0.45);
-  box-shadow: 0 28px 65px rgba(44, 68, 51, 0.22);
-}
-
-.envelope-letter {
-  position: absolute;
-  width: 88%;
-  height: 86%;
-  bottom: 7%;
-  border-radius: 8px;
-  background: #f7f3e9 url("Photos/invite-border.jpg") center / 100% 100% no-repeat;
-  border: 1px solid rgba(184, 150, 76, 0.5);
-  box-shadow: 0 10px 26px rgba(30, 43, 34, 0.14);
-  z-index: 2;
-}
-
-.envelope-pocket {
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-  background:
-    linear-gradient(34deg, #f6f1e6 49.5%, rgba(184, 150, 76, 0.28) 50%, transparent 50.6%),
-    linear-gradient(-34deg, #f2ecde 49.5%, rgba(184, 150, 76, 0.28) 50%, transparent 50.6%),
-    linear-gradient(180deg, transparent 48%, #f8f4ea 49%);
-  border: 1.5px solid rgba(184, 150, 76, 0.45);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.envelope-flap {
-  position: absolute;
-  top: 0;
+.card-door-left {
   left: 0;
+  transform-origin: left center;
+  border-right: 1px solid rgba(184, 150, 76, 0.25);
+}
+
+.card-door-right {
   right: 0;
-  height: 58%;
-  background: linear-gradient(180deg, #faf6ec 0%, #f1ead9 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  z-index: 4;
-  filter: drop-shadow(0 8px 14px rgba(44, 68, 51, 0.16));
+  transform-origin: right center;
+  border-left: 1px solid rgba(184, 150, 76, 0.25);
+}
+
+.card-door-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(184, 150, 76, 0.18);
   pointer-events: none;
+}
+
+.monogram-center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
 }
 
 .monogram-seal-btn {
   position: relative;
-  z-index: 5;
-  width: min(56vw, 250px);
-  height: min(56vw, 250px);
+  width: min(78vw, 320px);
+  height: min(78vw, 320px);
   border: none;
   background: none;
   cursor: pointer;
@@ -234,7 +211,7 @@ body.curtain-locked {
 
 .monogram-seal-btn:hover,
 .monogram-seal-btn:focus-visible {
-  transform: scale(1.06);
+  transform: scale(1.04);
   outline: none;
 }
 
@@ -492,10 +469,12 @@ body.curtain-locked {
   max-width: 740px;
   padding: clamp(4.25rem, 8.5vw, 6.25rem) clamp(2rem, 6vw, 4.75rem);
   text-align: center;
-  background: #f7f3e9 url("Photos/invite-border.jpg") center / 100% 100% no-repeat;
-  border: 1px solid rgba(184, 150, 76, 0.45);
+  background:
+    linear-gradient(180deg, rgba(250, 246, 238, 0.34), rgba(250, 246, 238, 0.34)),
+    url("Photos/invite-border.jpg") center / 100% 100% no-repeat;
+  border: 1px solid rgba(184, 150, 76, 0.28);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-royal);
+  box-shadow: 0 14px 36px rgba(44, 68, 51, 0.08);
 }
 
 .floral-corner {
@@ -1259,21 +1238,19 @@ body.curtain-locked {
 .venue-info-card,
 .venue-visual-card,
 .rsvp-card {
-  background: rgba(249, 245, 236, 0.94);
-  border: 1px solid rgba(184, 150, 76, 0.42);
-  box-shadow:
-    inset 0 0 0 5px rgba(249, 245, 236, 0.9),
-    inset 0 0 0 6px rgba(184, 150, 76, 0.28),
-    var(--shadow-royal);
+  background: rgba(252, 249, 243, 0.92);
+  border: 1px solid rgba(184, 150, 76, 0.24);
+  box-shadow: 0 12px 32px rgba(44, 68, 51, 0.07);
 }
 
 .footer-seal {
-  width: 92px;
-  height: 92px;
+  width: 74px;
+  height: 74px;
   object-fit: contain;
   mix-blend-mode: multiply;
   margin: 0 auto 0.5rem;
   display: block;
+  opacity: 0.9;
 }
 
 .site-footer {

@@ -64,7 +64,7 @@ function initMobileNav() {
 }
 
 /* ---------------------------------------------------------
-   2. Luxury 3D Envelope Opening with S&P Monogram Seal
+   2. Subtle 3D Gatefold Card Opening with S&P Monogram Seal
    --------------------------------------------------------- */
 function initHeroEntrance() {
   const cardOverlay = document.getElementById("card-intro");
@@ -79,15 +79,15 @@ function initHeroEntrance() {
 
   document.body.classList.add("curtain-locked");
 
-  const openEnvelope = () => {
+  const openCard = () => {
     if (cardOverlay.dataset.opening === "true") return;
     cardOverlay.dataset.opening = "true";
 
     if (typeof confetti === "function") {
       confetti({
-        particleCount: 50,
-        spread: 68,
-        origin: { y: 0.5 },
+        particleCount: 28,
+        spread: 55,
+        origin: { y: 0.52 },
         colors: ["#3D5A45", "#C8A862", "#9BB5A2", "#FAF6EE"]
       });
     }
@@ -99,54 +99,36 @@ function initHeroEntrance() {
       }
     });
 
-    tl.to(openBtn, {
-      scale: 1.12,
+    tl.to(".monogram-center", {
+      scale: 0.88,
       opacity: 0,
       duration: 0.4,
       ease: "power2.in"
     })
       .to(
-        ".envelope-flap",
-        {
-          rotateX: 175,
-          duration: 0.8,
-          ease: "power2.inOut"
-        },
-        "-=0.15"
+        ".card-door-left",
+        { rotateY: -108, opacity: 0.15, duration: 1.1, ease: "power3.inOut" },
+        "-=0.1"
       )
       .to(
-        ".envelope-letter",
-        {
-          y: -115,
-          scale: 1.06,
-          duration: 0.75,
-          ease: "power3.out"
-        },
-        "-=0.3"
-      )
-      .to(
-        cardOverlay,
-        {
-          opacity: 0,
-          duration: 0.55,
-          ease: "power2.out"
-        },
-        "-=0.15"
+        ".card-door-right",
+        { rotateY: 108, opacity: 0.15, duration: 1.1, ease: "power3.inOut" },
+        "<"
       )
       .from(
         ".hero-anim",
         {
-          y: 20,
+          y: 18,
           opacity: 0,
-          duration: 0.7,
+          duration: 0.68,
           stagger: 0.08,
           ease: "power2.out"
         },
-        "-=0.35"
+        "-=0.45"
       );
   };
 
-  openBtn?.addEventListener("click", openEnvelope);
+  openBtn?.addEventListener("click", openCard);
 }
 
 /* ---------------------------------------------------------
