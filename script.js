@@ -300,12 +300,13 @@ function initHeroEntrance() {
 
       const state = { t: 0 };
       const tl = gsap.timeline({ onComplete: finishFlight });
-      tl.to(state, {
-        t: 1,
-        duration: 3.6,
-        ease: "power1.inOut",
-        onUpdate: () => renderFrame(state.t)
-      })
+      tl.to({}, { duration: 0.55 })
+        .to(state, {
+          t: 1,
+          duration: 6.2,
+          ease: "power1.inOut",
+          onUpdate: () => renderFrame(state.t)
+        })
         .call(() => {
           if (statusEl) statusEl.textContent = "Landed in Dallas! ♥";
           if (typeof confetti === "function") {
@@ -317,7 +318,7 @@ function initHeroEntrance() {
             });
           }
         })
-        .to({}, { duration: 0.75 });
+        .to({}, { duration: 1.1 });
     })
     .catch(() => {
       finishFlight();

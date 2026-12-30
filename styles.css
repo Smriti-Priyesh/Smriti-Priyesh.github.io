@@ -161,11 +161,11 @@ body.curtain-locked {
 }
 
 .flight-card {
-  width: min(94vw, 760px);
+  width: min(95vw, 820px);
   background: rgba(255, 253, 249, 0.96);
   border: 1.5px solid var(--gold-soft);
   border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
   text-align: center;
   box-shadow: var(--shadow-royal);
 }
@@ -187,7 +187,8 @@ body.curtain-locked {
 }
 
 .flight-map-svg {
-  width: min(100%, 380px);
+  width: min(86vw, 520px);
+  max-height: 62svh;
   height: auto;
   display: block;
   margin: 0 auto;
