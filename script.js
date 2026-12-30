@@ -176,6 +176,46 @@ function initScrollAnimations() {
     yoyo: true,
     ease: "sine.inOut"
   });
+
+  // Botanical SVG stroke draw-in & scroll parallax
+  gsap.from(".botanical-branch .branch-stem", {
+    strokeDasharray: 420,
+    strokeDashoffset: 420,
+    duration: 1.8,
+    ease: "power2.out"
+  });
+
+  gsap.from(".botanical-branch .leaf", {
+    scale: 0,
+    opacity: 0,
+    transformOrigin: "center",
+    duration: 0.8,
+    stagger: 0.08,
+    delay: 0.5,
+    ease: "back.out(1.6)"
+  });
+
+  gsap.to(".branch-left", {
+    scrollTrigger: {
+      trigger: "#hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true
+    },
+    y: 90,
+    x: -20
+  });
+
+  gsap.to(".branch-right", {
+    scrollTrigger: {
+      trigger: "#hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: true
+    },
+    y: -70,
+    x: 20
+  });
 }
 
 /* ---------------------------------------------------------
@@ -211,8 +251,12 @@ function initCardTilt() {
   document.querySelectorAll(".tilt-card").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const x = px / rect.width - 0.5;
+      const y = py / rect.height - 0.5;
+      card.style.setProperty("--mouse-x", `${px}px`);
+      card.style.setProperty("--mouse-y", `${py}px`);
       card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
     });
     card.addEventListener("mouseleave", () => {

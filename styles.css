@@ -444,6 +444,63 @@ body.curtain-locked {
   margin-bottom: 0.75rem;
 }
 
+.shimmer-text {
+  background: linear-gradient(
+    105deg,
+    var(--ivory) 0%,
+    var(--ivory) 35%,
+    var(--gold-primary) 48%,
+    var(--ivory) 62%,
+    var(--ivory) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foilShimmer 5.5s linear infinite;
+}
+
+@keyframes foilShimmer {
+  to {
+    background-position: 220% center;
+  }
+}
+
+.botanical-branch {
+  position: absolute;
+  width: clamp(140px, 22vw, 250px);
+  height: auto;
+  color: var(--gold-primary);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.branch-left {
+  top: 4.5rem;
+  left: -1.5rem;
+  transform-origin: bottom left;
+  animation: swayLeft 7s ease-in-out infinite;
+}
+
+.branch-right {
+  bottom: 1.5rem;
+  right: -1.5rem;
+  transform: scale(-1, -1);
+  transform-origin: center;
+  animation: swayRight 8s ease-in-out infinite;
+}
+
+@keyframes swayLeft {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(3.2deg) translateY(-6px); }
+}
+
+@keyframes swayRight {
+  0%, 100% { transform: scale(-1, -1) rotate(0deg) translateY(0); }
+  50% { transform: scale(-1, -1) rotate(3.2deg) translateY(-6px); }
+}
+
 .hero-amp {
   display: inline-block;
   font-style: italic;
@@ -1112,8 +1169,28 @@ body.curtain-locked {
 }
 
 .tilt-card {
+  position: relative;
+  overflow: hidden;
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.42),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
 }
 
 .blessing-bar {
