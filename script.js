@@ -614,6 +614,7 @@ function initRSVPForm() {
   const errorBox = document.getElementById("form-error");
   const attendanceSelect = document.getElementById("attendance");
   const travelDatesRow = document.getElementById("travel-dates-row");
+  const eventsGroup = document.getElementById("events-checkbox-group");
   const arrivalInput = document.getElementById("arrival-date");
   const departureInput = document.getElementById("departure-date");
   const submitBtn = document.getElementById("rsvp-submit-btn");
@@ -623,6 +624,7 @@ function initRSVPForm() {
   attendanceSelect?.addEventListener("change", () => {
     const declined = attendanceSelect.value === "Regretfully Declines";
     travelDatesRow.style.display = declined ? "none" : "grid";
+    if (eventsGroup) eventsGroup.style.display = declined ? "none" : "flex";
     arrivalInput.required = !declined;
     departureInput.required = !declined;
   });
@@ -637,6 +639,9 @@ function initRSVPForm() {
     const guestCount = document.getElementById("guest-count").value;
     const arrivalDate = arrivalInput.value;
     const departureDate = departureInput.value;
+    const checkedEvents = Array.from(
+      form.querySelectorAll('input[name="events"]:checked')
+    ).map((el) => el.value);
     const dietary = document.getElementById("dietary").value.trim();
     const message = document.getElementById("message").value.trim();
 
@@ -659,6 +664,7 @@ function initRSVPForm() {
       guestCount: attendance === "Regretfully Declines" ? "0" : guestCount,
       arrivalDate: attendance === "Regretfully Declines" ? "" : arrivalDate,
       departureDate: attendance === "Regretfully Declines" ? "" : departureDate,
+      events: attendance === "Regretfully Declines" ? "None" : checkedEvents.join(", "),
       dietary: dietary || "None",
       message: message || ""
     };
@@ -729,6 +735,7 @@ function initRSVPForm() {
   resetBtn?.addEventListener("click", () => {
     form.reset();
     travelDatesRow.style.display = "grid";
+    if (eventsGroup) eventsGroup.style.display = "flex";
     arrivalInput.required = true;
     departureInput.required = true;
     successBox.hidden = true;

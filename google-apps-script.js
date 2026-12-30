@@ -4,12 +4,9 @@
  *
  * Setup steps:
  * 1. Open your Google Sheet above and add Row 1 headers:
- *    Timestamp | Name | Email | Attendance | GuestCount | ArrivalDate | DepartureDate | Dietary | Message
+ *    Timestamp | Name | Email | Attendance | GuestCount | ArrivalDate | DepartureDate | Events | Dietary | Message
  * 2. In that Google Sheet, click Extensions -> Apps Script, paste this code, and save.
- * 3. Click Deploy -> New deployment (or Manage deployments -> New version) -> Web app:
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 4. Copy the Web App URL (ends in /exec) and paste it into GOOGLE_SCRIPT_URL in script.js.
+ * 3. Click Deploy -> Manage deployments -> Edit -> New version -> Deploy.
  */
 var SPREADSHEET_ID = "1UqbFp9HO1MAHt24OERCpB1e7LlyOhsbt-Fwe9QeqGQc";
 var TARGET_GID = 0;
@@ -29,6 +26,7 @@ function doPost(e) {
     data.guestCount || "",
     data.arrivalDate || "",
     data.departureDate || "",
+    data.events || "",
     data.dietary || "",
     data.message || ""
   ]);
