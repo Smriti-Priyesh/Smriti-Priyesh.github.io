@@ -469,18 +469,18 @@ const WEDDING_EVENTS = [
     desc: "The Yellow Splash for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
   {
-    label: "Rhythm & Revelry (Apr 16)",
-    title: "Smriti & Priyesh - Rhythm & Revelry",
+    label: "Dance, Dine & Dazzle (Apr 16)",
+    title: "Smriti & Priyesh - Dance, Dine & Dazzle",
     start: "20270416T170000",
     end: "20270416T223000",
-    desc: "Rhythm & Revelry for Smriti & Priyesh at The Westin Dallas Stonebriar."
+    desc: "Dance, Dine & Dazzle for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
   {
-    label: "The Vows (Apr 17)",
-    title: "Smriti & Priyesh - The Vows",
+    label: "The Sacred Seven (Apr 17)",
+    title: "Smriti & Priyesh - The Sacred Seven",
     start: "20270417T110000",
     end: "20270417T150000",
-    desc: "The Vows for Smriti & Priyesh at The Westin Dallas Stonebriar."
+    desc: "The Sacred Seven for Smriti & Priyesh at The Westin Dallas Stonebriar."
   },
   {
     label: "Toast & Afterparty (Apr 17)",
@@ -513,8 +513,8 @@ function initCalendarButtons() {
   const location = "The Westin Dallas Stonebriar Golf Resort & Spa, 1549 Legacy Dr, Frisco, TX 75034";
   const weekendTitle = "Smriti & Priyesh Wedding Weekend";
   const weekendDetails =
-    "April 16: The Yellow Splash (11:00 AM) & Rhythm & Revelry (5:00 PM)\n" +
-    "April 17: The Vows (11:00 AM) & Toast & Afterparty (5:00 PM)";
+    "April 16: The Yellow Splash (11:00 AM) & Dance, Dine & Dazzle (5:00 PM)\n" +
+    "April 17: The Sacred Seven (11:00 AM) & Toast & Afterparty (5:00 PM)";
 
   if (weekendGoogle) {
     weekendGoogle.href =

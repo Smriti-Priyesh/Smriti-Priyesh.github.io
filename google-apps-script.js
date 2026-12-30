@@ -4,7 +4,7 @@
  *
  * Setup steps:
  * 1. Open your Google Sheet above and set Row 1 headers (A1 to M1):
- *    Timestamp | Name | Email | Attendance | GuestCount | ArrivalDate | DepartureDate | YellowSplash | RhythmRevelry | TheVows | ToastAfterparty | Dietary | Message
+ *    Timestamp | Name | Email | Attendance | GuestCount | ArrivalDate | DepartureDate | YellowSplash | DanceDineDazzle | TheSacredSeven | ToastAfterparty | Dietary | Message
  * 2. In that Google Sheet, click Extensions -> Apps Script, paste this code, and save.
  * 3. Click Deploy -> Manage deployments -> Edit -> New version -> Deploy.
  */
