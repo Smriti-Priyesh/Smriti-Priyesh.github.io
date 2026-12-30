@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smriti &amp; Priyesh | April 16–17, 2027</title>
+  <meta
+    name="description"
+    content="Join us to celebrate the wedding of Smriti and Priyesh on April 16–17, 2027 at The Westin Stonebriar, Dallas, Texas."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Waterfall Animation -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Water-Ripple Intro Reveal -->
+  <div id="ripple-intro" class="ripple-intro" aria-hidden="true">
+    <span class="ripple-ring r1"></span>
+    <span class="ripple-ring r2"></span>
+    <span class="ripple-ring r3"></span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="#hero" class="nav-brand">S <span class="gold-amp">&amp;</span> P</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#story">Welcome</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#dress-codes">Dress Code</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#rsvp" class="nav-rsvp-pill">RSVP</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-frame">
+        <div class="corner-ornament top-left" aria-hidden="true"></div>
+        <div class="corner-ornament top-right" aria-hidden="true"></div>
+        <div class="corner-ornament bottom-left" aria-hidden="true"></div>
+        <div class="corner-ornament bottom-right" aria-hidden="true"></div>
+
+        <p class="hero-kicker hero-anim">Together with our families</p>
+        <h1 class="hero-title hero-anim">
+          Smriti
+          <span class="hero-amp">&amp;</span>
+          Priyesh
+        </h1>
+        <p class="hero-subtitle hero-anim">Invite you to celebrate their wedding</p>
+
+        <div class="hero-meta hero-anim">
+          <span class="meta-item">April 16 &amp; 17, 2027</span>
+          <span class="meta-divider" aria-hidden="true">•</span>
+          <span class="meta-item">The Westin Stonebriar, Dallas, TX</span>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="countdown-grid hero-anim" id="countdown" aria-label="Countdown to the wedding">
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-days">000</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
+
+        <div class="hero-actions hero-anim">
+          <a href="#rsvp" class="btn btn-gold">RSVP Now</a>
+          <a href="#events" class="btn btn-outline">View Schedule</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome / Story Section -->
+    <section id="story" class="section story-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">A Celebration of Love</p>
+          <h2 class="section-title">Two Days of Joy, Tradition &amp; Togetherness</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="story-card reveal-up">
+          <p class="story-quote">
+            “We are overjoyed to gather our dearest family and friends in Dallas for two unforgettable days of music, rituals, laughter, and dancing as we begin our forever.”
+          </p>
+          <div class="couple-highlights">
+            <div class="highlight-pill">
+              <span class="highlight-label">The Bride</span>
+              <span class="highlight-value">Smriti</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="highlight-label">The Groom</span>
+              <span class="highlight-value">Priyesh</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="highlight-label">Destination</span>
+              <span class="highlight-value">Dallas, Texas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 2-Day Events Section -->
+    <section id="events" class="section events-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">Wedding Itinerary</p>
+          <h2 class="section-title">The Celebrations</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+          <p class="section-desc">All festivities take place at The Westin Dallas Stonebriar Golf Resort &amp; Spa.</p>
+        </div>
+
+        <!-- Day Filter Tabs -->
+        <div class="day-tabs reveal-up" role="tablist" aria-label="Filter events by day">
+          <button class="day-tab active" data-day="all" role="tab" aria-selected="true">All Events</button>
+          <button class="day-tab" data-day="day1" role="tab" aria-selected="false">Day 1 • April 16</button>
+          <button class="day-tab" data-day="day2" role="tab" aria-selected="false">Day 2 • April 17</button>
+        </div>
+
+        <div class="events-grid">
+          <!-- Event 1: Haldi -->
+          <article class="event-card reveal-card" data-day="day1">
+            <div class="event-badge">Day 1 • Friday</div>
+            <div class="event-icon" aria-hidden="true">✦</div>
+            <h3 class="event-name">Haldi Ceremony</h3>
+            <p class="event-datetime">Apr 16, 2027 • 11:00 AM</p>
+            <p class="event-location">Westin • Courtyard</p>
+            <p class="event-desc">
+              Turmeric blessings, marigold blooms, dhol beats, and joyful splashes of color.
+            </p>
+            <div class="event-meta-row">
+              <span class="attire-tag">Attire: Yellow Festive</span>
+            </div>
+            <button
+              class="btn-calendar"
+              type="button"
+              data-title="Smriti & Priyesh - Haldi Ceremony"
+              data-start="20270416T110000"
+              data-end="20270416T140000"
+              data-desc="Haldi Ceremony for Smriti & Priyesh at The Westin Dallas Stonebriar."
+            >
+              + Add to Calendar
+            </button>
+          </article>
+
+          <!-- Event 2: Sangeet -->
+          <article class="event-card reveal-card" data-day="day1">
+            <div class="event-badge">Day 1 • Friday</div>
+            <div class="event-icon" aria-hidden="true">♫</div>
+            <h3 class="event-name">Sangeet Night</h3>
+            <p class="event-datetime">Apr 16, 2027 • 5:00 PM</p>
+            <p class="event-location">Westin • Grand Ballroom</p>
+            <p class="event-desc">
+              An evening of family dances, live music, cocktails, and celebration under the lights.
+            </p>
+            <button
+              class="btn-calendar"
+              type="button"
+              data-title="Smriti & Priyesh - Sangeet Night"
+              data-start="20270416T170000"
+              data-end="20270416T223000"
+              data-desc="Sangeet Night for Smriti & Priyesh at The Westin Dallas Stonebriar."
+            >
+              + Add to Calendar
+            </button>
+          </article>
+
+          <!-- Event 3: Wedding -->
+          <article class="event-card reveal-card" data-day="day2">
+            <div class="event-badge">Day 2 • Saturday</div>
+            <div class="event-icon" aria-hidden="true">ॐ</div>
+            <h3 class="event-name">The Wedding</h3>
+            <p class="event-datetime">Apr 17, 2027 • 11:00 AM</p>
+            <p class="event-location">Westin • Mandap Lawn</p>
+            <p class="event-desc">
+              Festive Baraat procession followed by the sacred Varmala, Pheras, and blessings.
+            </p>
+            <button
+              class="btn-calendar"
+              type="button"
+              data-title="Smriti & Priyesh - Wedding Ceremony"
+              data-start="20270417T110000"
+              data-end="20270417T150000"
+              data-desc="Wedding & Baraat for Smriti & Priyesh at The Westin Dallas Stonebriar."
+            >
+              + Add to Calendar
+            </button>
+          </article>
+
+          <!-- Event 4: Reception -->
+          <article class="event-card reveal-card" data-day="day2">
+            <div class="event-badge">Day 2 • Saturday</div>
+            <div class="event-icon" aria-hidden="true">🥂</div>
+            <h3 class="event-name">Grand Reception</h3>
+            <p class="event-datetime">Apr 17, 2027 • 5:00 PM</p>
+            <p class="event-location">Westin • Grand Ballroom</p>
+            <p class="event-desc">
+              Cocktail hour, heartfelt toasts, a royal dinner, and dancing into the night.
+            </p>
+            <div class="event-meta-row">
+              <span class="attire-tag">Attire: Formal</span>
+            </div>
+            <button
+              class="btn-calendar"
+              type="button"
+              data-title="Smriti & Priyesh - Grand Reception"
+              data-start="20270417T170000"
+              data-end="20270417T233000"
+              data-desc="Grand Reception for Smriti & Priyesh at The Westin Dallas Stonebriar."
+            >
+              + Add to Calendar
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dress Codes Section -->
+    <section id="dress-codes" class="section dress-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">What to Wear</p>
+          <h2 class="section-title">Dress Codes</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+          <p class="section-desc">Color palettes and outfit inspiration for each celebration.</p>
+        </div>
+
+        <div class="dress-grid">
+          <article class="dress-card reveal-up">
+            <div class="dress-swatches" aria-hidden="true">
+              <span style="background:#F2C14E"></span>
+              <span style="background:#E89830"></span>
+              <span style="background:#FAF3E0"></span>
+            </div>
+            <h3>Haldi • Apr 16 (11 AM)</h3>
+            <p class="dress-style">Yellow &amp; Marigold Festive</p>
+            <p class="dress-note">Bright yellows, mustard, or ivory kurtas, sarees, or breezy daytime attire you don't mind getting a little turmeric on!</p>
+          </article>
+
+          <article class="dress-card reveal-up">
+            <div class="dress-swatches" aria-hidden="true">
+              <span style="background:#1C2833"></span>
+              <span style="background:#3D5A45"></span>
+              <span style="background:#D6C6B2"></span>
+            </div>
+            <h3>Reception • Apr 17 (5 PM)</h3>
+            <p class="dress-style">Black Tie / Royal Formal</p>
+            <p class="dress-note">Tuxedos, evening gowns, or formal Indian evening wear for dinner and celebrations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photos Section (Single Featured Photo) -->
+    <section id="photos" class="section photos-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">Our Moment</p>
+          <h2 class="section-title">Smriti &amp; Priyesh</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+          <p class="section-desc">Click to view larger—replace with your favorite couple photo anytime.</p>
+        </div>
+
+        <div class="photos-single">
+          <button type="button" class="photo-card reveal-up" data-caption="Smriti & Priyesh — April 2027" data-gradient="linear-gradient(135deg, #dce7dd 0%, #9eb8a3 100%)">
+            <div class="photo-frame" style="background: linear-gradient(135deg, #dce7dd 0%, #9eb8a3 100%);">
+              <span class="photo-placeholder-icon" aria-hidden="true">✦</span>
+              <span class="photo-placeholder-label">Our Photo</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Lightbox Modal -->
+    <div id="photo-lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo Preview">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo">&times;</button>
+      <div class="lightbox-content">
+        <div id="lightbox-preview" class="lightbox-preview"></div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <!-- Venue & Travel Section -->
+    <section id="venue" class="section venue-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">Location &amp; Stay</p>
+          <h2 class="section-title">The Westin Dallas Stonebriar</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="venue-grid reveal-up">
+          <div class="venue-info-card">
+            <h3>The Westin Dallas Stonebriar Golf Resort &amp; Spa</h3>
+            <p class="venue-address">1549 Legacy Drive, Frisco, TX 75034 (Dallas Metroplex)</p>
+            <ul class="venue-details-list">
+              <li><strong>Airports:</strong> ~25 mins from Dallas/Fort Worth International Airport (DFW) &amp; Dallas Love Field (DAL).</li>
+              <li><strong>All-in-One Venue:</strong> Every ceremony from Haldi to Reception is hosted right on the resort grounds.</li>
+              <li><strong>Hotel Block:</strong> Room block details and booking link coming soon.</li>
+            </ul>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=The+Westin+Dallas+Stonebriar+Golf+Resort+%26+Spa+1549+Legacy+Dr+Frisco+TX+75034"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+
+          <div class="venue-visual-card">
+            <div class="venue-crest">
+              <span class="crest-eyebrow">Destination</span>
+              <span class="crest-city">Dallas, TX</span>
+              <span class="crest-dates">April 16 – 17, 2027</span>
+              <span class="crest-line"></span>
+              <span class="crest-sub">Westin Stonebriar Resort</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">Good to Know</p>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="faq-list reveal-up">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Are all four events at the same venue?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Yes! The Haldi, Sangeet, Wedding, and Reception all take place at The Westin Dallas Stonebriar Golf Resort &amp; Spa so you won't need to commute between venues.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Which airport is closest to the venue?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Both Dallas/Fort Worth International Airport (DFW) and Dallas Love Field (DAL) are approximately 25–30 minutes from The Westin Stonebriar.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Will there be vegetarian or Jain food options?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Absolutely. We will have plenty of vegetarian, vegan, and Jain-friendly dishes across all events. Please note any allergies or specific dietary needs in the RSVP form.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Is there parking at The Westin Stonebriar?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Yes, both self-parking and valet parking are available on-site at the resort.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What will the weather be like in Dallas in mid-April?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Mid-April in Dallas is typically lovely spring weather—around 72–78°F (22–25°C) during the day and 55–62°F (13–17°C) in the evening. A light shawl is great for outdoor evening moments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive RSVP Section (Google Sheets Ready) -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-kicker">Be Our Guest</p>
+          <h2 class="section-title">RSVP</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+          <p class="section-desc">Kindly let us know which celebrations you will be joining.</p>
+        </div>
+
+        <div class="rsvp-card reveal-up">
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guest-name">Full Name <span class="req">*</span></label>
+                <input type="text" id="guest-name" name="name" placeholder="e.g. Aarav Sharma" required />
+              </div>
+
+              <div class="form-group">
+                <label for="guest-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="guest-email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="attendance">Will you attend? <span class="req">*</span></label>
+                <select id="attendance" name="attendance" required>
+                  <option value="Joyfully Accepts">Joyfully Accepts</option>
+                  <option value="Regretfully Declines">Regretfully Declines</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="guest-count">Number of Guests</label>
+                <select id="guest-count" name="guestCount">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" id="events-checkbox-group">
+              <span class="group-label">Events Attending</span>
+              <div class="checkbox-grid">
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="events" value="Haldi (Apr 16, 11 AM)" checked />
+                  <span>Haldi • Apr 16 (11 AM)</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="events" value="Sangeet (Apr 16, 5 PM)" checked />
+                  <span>Sangeet • Apr 16 (5 PM)</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="events" value="Wedding (Apr 17, 11 AM)" checked />
+                  <span>Wedding • Apr 17 (11 AM)</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="events" value="Reception (Apr 17, 5 PM)" checked />
+                  <span>Reception • Apr 17 (5 PM)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="dietary">Dietary Restrictions / Allergies</label>
+              <input type="text" id="dietary" name="dietary" placeholder="e.g. Vegetarian, Jain, Nut allergy, None" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Blessings or Song Requests</label>
+              <textarea id="message" name="message" rows="3" placeholder="Share a wish for Smriti &amp; Priyesh or a song for the Sangeet..."></textarea>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" id="rsvp-submit-btn" class="btn btn-gold btn-full">
+              Send RSVP
+            </button>
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="rsvp-success" class="rsvp-success" hidden>
+            <div class="success-seal">✦</div>
+            <h3>Thank You, <span id="confirm-name">Guest</span>!</h3>
+            <p id="confirm-summary"></p>
+            <p class="preview-note" id="preview-mode-note" hidden>
+              Local preview mode: connect your Google Apps Script URL in <code>script.js</code> to save responses directly to Google Sheets.
+            </p>
+            <button type="button" id="rsvp-reset-btn" class="btn btn-outline">Submit Another RSVP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-names">Smriti &amp; Priyesh</p>
+    <p class="footer-meta">April 16–17, 2027 • The Westin Stonebriar • Dallas, Texas</p>
+  </footer>
+
+  <!-- Theme Switcher (Ivory & Sage, Spring, Waterfalls) -->
+  <div class="theme-switcher" aria-label="Theme Switcher">
+    <span class="theme-switcher-label">Theme:</span>
+    <button type="button" class="theme-dot active" data-theme="ivory" title="Ivory & Sage" aria-label="Ivory and Sage theme"></button>
+    <button type="button" class="theme-dot" data-theme="spring" title="Spring Blossom" aria-label="Spring Blossom theme"></button>
+    <button type="button" class="theme-dot" data-theme="waterfall" title="Waterfall Mist" aria-label="Waterfall Mist theme"></button>
+    <button type="button" class="theme-dot" data-theme="spring-waterfall" title="Spring & Waterfalls" aria-label="Spring and Waterfalls theme"></button>
+  </div>
+
+  <!-- GSAP & Canvas Confetti CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
