@@ -641,8 +641,8 @@ function initRSVPForm() {
     const departureDate = departureInput.value;
     const accepted = attendance === "Joyfully Accepts";
     const yellowSplash = accepted && document.getElementById("ev-yellow-splash")?.checked ? "Yes" : "No";
-    const rhythmRevelry = accepted && document.getElementById("ev-rhythm-revelry")?.checked ? "Yes" : "No";
-    const theVows = accepted && document.getElementById("ev-the-vows")?.checked ? "Yes" : "No";
+    const danceDineDazzle = accepted && document.getElementById("ev-dance-dine-dazzle")?.checked ? "Yes" : "No";
+    const theSacredSeven = accepted && document.getElementById("ev-the-sacred-seven")?.checked ? "Yes" : "No";
     const toastAfterparty = accepted && document.getElementById("ev-toast-afterparty")?.checked ? "Yes" : "No";
     const dietary = document.getElementById("dietary").value.trim();
     const message = document.getElementById("message").value.trim();
@@ -667,8 +667,8 @@ function initRSVPForm() {
       arrivalDate: accepted ? arrivalDate : "",
       departureDate: accepted ? departureDate : "",
       yellowSplash,
-      rhythmRevelry,
-      theVows,
+      danceDineDazzle,
+      theSacredSeven,
       toastAfterparty,
       dietary: dietary || "None",
       message: message || ""

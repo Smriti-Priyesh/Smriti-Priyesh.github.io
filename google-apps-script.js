@@ -27,8 +27,8 @@ function doPost(e) {
     data.arrivalDate || "",
     data.departureDate || "",
     data.yellowSplash || "No",
-    data.rhythmRevelry || "No",
-    data.theVows || "No",
+    data.danceDineDazzle || "No",
+    data.theSacredSeven || "No",
     data.toastAfterparty || "No",
     data.dietary || "",
     data.message || ""
